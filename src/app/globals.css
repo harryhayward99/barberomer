@@ -72,6 +72,7 @@
 }
 
 html {
+  background: #1c1815;
   scroll-behavior: smooth;
   overflow-x: clip;
 }
@@ -686,8 +687,8 @@ p {
 
 .barber-card {
   display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
+  grid-template-columns: 200px minmax(0, 1fr);
+  align-items: stretch;
   border: 1px solid rgba(32, 25, 15, 0.16);
   border-radius: 2px;
   overflow: hidden;
@@ -698,10 +699,8 @@ p {
 
 .barber-card .img {
   position: relative;
-  width: 220px;
-  aspect-ratio: 1;
-  flex-shrink: 0;
-  min-height: 0;
+  min-height: 200px;
+  height: 100%;
 }
 
 .barber-card .img img {
@@ -712,7 +711,8 @@ p {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 28px 34px;
+  gap: 0;
+  padding: 32px 36px;
 }
 
 .barber-card .tagline {
@@ -727,18 +727,18 @@ p {
 .barber-card h2 {
   font-family: Fraunces, Georgia, serif;
   font-weight: 600;
-  font-size: 28px;
-  margin: 10px 0 0;
+  font-size: 34px;
+  margin: 8px 0 0;
   color: #20190f;
   letter-spacing: 0;
-  line-height: 1.15;
+  line-height: 1.1;
 }
 
 .barber-card .desc {
-  font-size: 14.5px;
+  font-size: 15px;
   color: #6b5d45;
-  margin: 12px 0 20px;
-  max-width: 430px;
+  margin: 12px 0 22px;
+  max-width: 34rem;
   line-height: 1.55;
 }
 
@@ -755,7 +755,7 @@ p {
   font-size: 12.5px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  padding: 17px 34px;
+  padding: 15px 28px;
   border-radius: 2px;
   line-height: 1;
 }
@@ -766,25 +766,31 @@ p {
 }
 
 @media (max-width: 720px) {
+  .barber-card {
+    grid-template-columns: 132px minmax(0, 1fr);
+  }
+
   .barber-card .img {
-    width: 118px;
+    min-height: 132px;
   }
 
   .barber-card .body {
-    padding: 16px 16px 16px 14px;
+    padding: 18px 16px;
   }
 
   .barber-card h2 {
-    font-size: 22px;
+    font-size: 26px;
+    margin-top: 6px;
   }
 
   .barber-card .desc {
     font-size: 13.5px;
     margin: 8px 0 14px;
+    line-height: 1.45;
   }
 
   .barber-card .btn {
-    padding: 12px 18px;
-    font-size: 11.5px;
+    padding: 11px 16px;
+    font-size: 11px;
   }
 }

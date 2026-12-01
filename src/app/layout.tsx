@@ -18,10 +18,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F5F0E8" },
-    { media: "(prefers-color-scheme: dark)", color: "#F5F0E8" },
-  ],
+  themeColor: "#1c1815",
 };
 
 export const metadata: Metadata = {
@@ -34,6 +31,11 @@ export const metadata: Metadata = {
     "Turkish barber on Common Lane, Kenilworth. Precision haircuts, skin fades, beard trims and hot towel shaves. Call 07305 421210 or book online.",
   openGraph,
   ...rootMetadataExtras,
+  appleWebApp: {
+    capable: true,
+    title: "Barber Omer",
+    statusBarStyle: "black-translucent",
+  },
   alternates: { canonical: "/" },
   robots: {
     index: true,

@@ -39,11 +39,11 @@ export function Footer() {
         <div className="ink-line mt-14 grid gap-12 border-t pt-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Image
-              src="/images/logo.png"
+              src="/images/logo-header-white.png"
               alt="Barber Omer"
               width={64}
               height={64}
-              className="h-14 w-14 object-cover"
+              className="h-14 w-14 object-contain"
             />
             <p className="mt-6 font-heading text-[28px] font-medium leading-none tracking-tight">
               Barber Omer

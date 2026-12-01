@@ -17,7 +17,7 @@ const craft = [
   },
   {
     n: "02",
-    title: "Lines with a razor",
+    title: "Precision lines",
     text: "Fades and line-ups shaped to your hair and your face.",
   },
   {
@@ -85,7 +85,7 @@ function StatIcon({
 export function ClubHome() {
   return (
     <>
-      <section className="relative -mt-16 h-[100svh] overflow-hidden sm:-mt-[4.75rem]">
+      <section className="relative h-[100svh] overflow-hidden">
         <Image
           src="/images/hero-mobile.png"
           alt="A close fade being finished with scissors and a comb"
@@ -119,7 +119,7 @@ export function ClubHome() {
           </p>
           <h1 className="mt-3 font-heading text-[clamp(2.35rem,5.4vw,4.25rem)] font-medium leading-[0.95] tracking-[-0.03em] text-surface sm:mt-4">
             <span className="block">Modern Turkish</span>
-            <span className="mt-1 block italic">barbering</span>
+            <span className="mt-1 block italic">Barbering</span>
           </h1>
           <p className="mt-4 max-w-md text-base leading-7 text-surface/80 sm:mt-5 sm:text-lg sm:leading-8">
             Experience the art of Turkish barbering. Precision haircuts, skin
@@ -180,9 +180,8 @@ export function ClubHome() {
             </h2>
             <span className="craft-rule" aria-hidden />
             <p className="craft-lead">
-              “Brought from overseas right to your hometown. You sit back, we
-              handle every detail, and you leave looking sharp and feeling brand
-              new.”
+              “Brought from overseas right to Kenilworth. You sit back, we handle
+              every detail, and you leave looking sharp and feeling brand new.”
             </p>
             <ul className="craft-pts">
               {craft.map((item) => (
@@ -222,18 +221,18 @@ export function ClubHome() {
                 src={aboutImage.src}
                 alt={aboutImage.alt}
                 fill
-                sizes="(min-width: 720px) 240px, 140px"
+                sizes="(min-width: 720px) 240px, 160px"
                 className="object-cover"
                 style={{ objectPosition: "32% 22%" }}
               />
             </span>
             <span className="body">
               <span className="tagline">Barber · Kenilworth</span>
-              <h2>Your barber</h2>
+              <h2>Omer</h2>
               <p className="desc">
-                Omer has cut hair on Common Lane since {business.established}.
-                Precise fades, beard work and a hot-towel finish, with the time
-                taken to get it right.
+                Cutting on Common Lane since {business.established}. Precise
+                fades, beard work and a hot-towel finish — with the time taken
+                to get it right.
               </p>
               <span className="btn">About Omer →</span>
             </span>

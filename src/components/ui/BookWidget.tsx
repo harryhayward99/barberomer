@@ -8,7 +8,10 @@ export function BookWidget() {
         className="pointer-events-none fixed inset-x-0 bottom-0 z-50 sm:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        <div className="hairline-white pointer-events-auto border-t bg-ink px-3 py-2.5">
+        <div
+          className="pointer-events-auto border-t bg-ink px-3 py-2.5"
+          style={{ borderColor: "rgba(248, 243, 234, 0.15)" }}
+        >
           <div className="mx-auto grid max-w-lg grid-cols-2 gap-2.5">
             <a
               href={business.bookingUrl}

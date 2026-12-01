@@ -49,25 +49,19 @@ export function Header() {
   const transparent = isHome && !scrolled && !open;
 
   return (
+    <>
     <header
       className={cn(
-        "sticky top-0 z-40 text-surface transition-colors duration-300 xl:border-b-0",
+        "fixed inset-x-0 top-0 z-40 pt-[env(safe-area-inset-top)] text-surface transition-colors duration-300 xl:border-b-0",
         transparent ? "border-b-0 bg-transparent" : "hairline-white border-b bg-ink",
         open && "hairline-white border-b bg-ink",
       )}
     >
-      <div className={isHome ? "hidden" : undefined}>
-        <p className="mx-auto hidden max-w-7xl items-center justify-between gap-4 px-8 py-2 text-[11px] uppercase tracking-[0.14em] text-surface/70 sm:flex">
-          <span>
-            {business.address.line1}, {business.address.city}
-          </span>
-          <a href={telHref()} className="tabular-nums tracking-normal hover:text-surface">
-            {business.phoneDisplay}
-          </a>
-        </p>
-      </div>
-      <div className={cn("hidden h-px bg-surface/20 sm:block", isHome && "sm:hidden")} aria-hidden />
-
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 bg-ink"
+        style={{ height: "env(safe-area-inset-top, 0px)" }}
+        aria-hidden
+      />
       <div className="relative z-50 mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-3 sm:h-[4.75rem] sm:px-8">
         <Link href="/" className="flex items-center gap-2.5">
           <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden sm:h-[3.5rem] sm:w-[3.5rem]">
@@ -215,5 +209,12 @@ export function Header() {
         </div>
       ) : null}
     </header>
+    {!isHome ? (
+      <div
+        className="h-[calc(4rem+env(safe-area-inset-top))] sm:h-[calc(4.75rem+env(safe-area-inset-top))]"
+        aria-hidden
+      />
+    ) : null}
+    </>
   );
 }
