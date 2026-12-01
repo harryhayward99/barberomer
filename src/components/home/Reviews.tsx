@@ -20,15 +20,15 @@ export function Reviews({
       )}
     >
       <div className="mx-auto max-w-[1180px] px-6">
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <div>
+        <div className="flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:items-end sm:text-left">
+          <div className="flex w-full flex-col items-center sm:items-start">
             <p className="text-[11.5px] font-semibold uppercase tracking-[0.34em] text-barber">
               Google
             </p>
             <TitleTag className="mt-3 max-w-xl font-heading text-[40px] font-medium leading-[1.05] tracking-tight lg:text-[50px]">
               {heading}
             </TitleTag>
-            <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+            <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-muted sm:justify-start">
               <span className="tracking-[0.14em] text-barber" aria-hidden>
                 ★★★★★
               </span>

@@ -61,8 +61,37 @@
   transform-origin: bottom;
 }
 
+/* Softer divider for the sticky header (and similar ink bars) */
+.hairline-muted {
+  position: relative;
+  border-width: 0 !important;
+}
+
+.hairline-muted.border-t::before,
+.hairline-muted.border-b::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(248, 243, 234, 0.15);
+  transform: scaleY(0.5);
+  pointer-events: none;
+}
+
+.hairline-muted.border-t::before {
+  top: 0;
+  transform-origin: top;
+}
+
+.hairline-muted.border-b::after {
+  bottom: 0;
+  transform-origin: bottom;
+}
+
 @media (min-width: 1280px) {
-  header.hairline-white.border-b::after {
+  header.hairline-white.border-b::after,
+  header.hairline-muted.border-b::after {
     display: none;
   }
 }
@@ -249,6 +278,16 @@ p {
   line-height: 1.05;
   color: #20190f;
   margin-top: 12px;
+}
+
+.club-menu .menu-head h1::after,
+.club-menu .menu-head h2::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 2px;
+  background: #7d2c2c;
+  margin: 18px auto 0;
 }
 
 .club-menu .menu-head p {
@@ -683,36 +722,73 @@ p {
   .craft-media {
     max-width: 340px;
   }
+
+  .craft-copy {
+    text-align: center;
+  }
+
+  .craft-copy .craft-rule {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .craft-lead {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .craft-pts {
+    text-align: left;
+    max-width: 28rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 .barber-card {
-  display: grid;
-  grid-template-columns: 200px minmax(0, 1fr);
-  align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 22px;
   border: 1px solid rgba(32, 25, 15, 0.16);
   border-radius: 2px;
-  overflow: hidden;
   background: #e5dbc8;
   color: #20190f;
   text-decoration: none;
 }
 
+.barber-card-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
 .barber-card .img {
   position: relative;
-  min-height: 200px;
-  height: 100%;
+  width: 148px;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 2px;
 }
 
 .barber-card .img img {
   object-fit: cover;
 }
 
-.barber-card .body {
+.barber-card .intro {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0;
-  padding: 32px 36px;
+  min-width: 0;
+}
+
+.barber-card .body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0;
 }
 
 .barber-card .tagline {
@@ -737,7 +813,7 @@ p {
 .barber-card .desc {
   font-size: 15px;
   color: #6b5d45;
-  margin: 12px 0 22px;
+  margin: 0 0 18px;
   max-width: 34rem;
   line-height: 1.55;
 }
@@ -746,7 +822,6 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  align-self: flex-start;
   border: 1px solid rgba(32, 25, 15, 0.3);
   background: transparent;
   color: #20190f;
@@ -767,15 +842,16 @@ p {
 
 @media (max-width: 720px) {
   .barber-card {
-    grid-template-columns: 132px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .barber-card-top {
+    gap: 14px;
   }
 
   .barber-card .img {
-    min-height: 132px;
-  }
-
-  .barber-card .body {
-    padding: 18px 16px;
+    width: 112px;
   }
 
   .barber-card h2 {
@@ -785,7 +861,7 @@ p {
 
   .barber-card .desc {
     font-size: 13.5px;
-    margin: 8px 0 14px;
+    margin-bottom: 14px;
     line-height: 1.45;
   }
 

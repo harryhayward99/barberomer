@@ -19,11 +19,23 @@ const nav = [
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const isHome = pathname === "/";
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!isHome) {
+      setScrolled(true);
+      return;
+    }
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isHome]);
 
   useEffect(() => {
     if (!open) return;
@@ -37,10 +49,17 @@ export function Header() {
     };
   }, [open]);
 
+  const transparent = isHome && !scrolled && !open;
+
   return (
     <>
     <header
-      className="hairline-white fixed inset-x-0 top-0 z-[100] border-b bg-ink pt-[env(safe-area-inset-top)] text-surface xl:border-b-0"
+      className={cn(
+        "fixed inset-x-0 top-0 z-[100] pt-[env(safe-area-inset-top)] text-surface transition-colors duration-300 xl:border-b-0",
+        transparent
+          ? "border-b-0 bg-transparent"
+          : "hairline-muted border-b bg-ink",
+      )}
       style={{
         position: "fixed",
         top: 0,

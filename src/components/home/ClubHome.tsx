@@ -216,19 +216,23 @@ export function ClubHome() {
       <section className="bg-cream">
         <div className="mx-auto max-w-[1180px] px-6 pb-[72px] lg:pb-[104px]">
           <Link href="/about" className="barber-card">
-            <span className="img">
-              <Image
-                src={aboutImage.src}
-                alt={aboutImage.alt}
-                fill
-                sizes="(min-width: 720px) 240px, 160px"
-                className="object-cover"
-                style={{ objectPosition: "32% 22%" }}
-              />
+            <span className="barber-card-top">
+              <span className="img">
+                <Image
+                  src={aboutImage.src}
+                  alt={aboutImage.alt}
+                  fill
+                  sizes="(min-width: 720px) 160px, 112px"
+                  className="object-cover"
+                  style={{ objectPosition: "32% 22%" }}
+                />
+              </span>
+              <span className="intro">
+                <span className="tagline">Barber · Kenilworth</span>
+                <h2>Omer</h2>
+              </span>
             </span>
             <span className="body">
-              <span className="tagline">Barber · Kenilworth</span>
-              <h2>Omer</h2>
               <p className="desc">
                 Cutting on Common Lane since {business.established}. Precise
                 fades, beard work and a hot-towel finish — with the time taken
