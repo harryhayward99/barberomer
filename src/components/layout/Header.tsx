@@ -55,7 +55,7 @@ export function Header() {
     <>
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-[100] pt-[env(safe-area-inset-top)] text-surface transition-colors duration-300 xl:border-b-0",
+        "fixed inset-x-0 top-0 z-[100] pt-[env(safe-area-inset-top)] text-surface transition-colors duration-300",
         transparent
           ? "border-b-0 bg-transparent"
           : "hairline-muted border-b bg-ink",

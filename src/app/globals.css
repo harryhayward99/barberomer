@@ -89,13 +89,6 @@
   transform-origin: bottom;
 }
 
-@media (min-width: 1280px) {
-  header.hairline-white.border-b::after,
-  header.hairline-muted.border-b::after {
-    display: none;
-  }
-}
-
 .ink-line {
   border-color: rgba(255, 255, 255, 0.22) !important;
 }
