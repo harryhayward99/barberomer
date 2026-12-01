@@ -1,5 +1,10 @@
 export const galleryImages = [
   {
+    src: "/images/cuts/cut-lineup-profile.png",
+    alt: "Crisp lineup and skin fade on thick curly hair",
+    width: 4,
+  },
+  {
     src: "/images/cuts/cut-pompadour-beard.png",
     alt: "Skin fade with a sharp beard line and slicked-back finish",
     width: 4,
@@ -23,11 +28,6 @@ export const galleryImages = [
     src: "/images/cuts/cut-high-fade-shop.png",
     alt: "High skin fade finished in the Kenilworth chair",
     width: 3,
-  },
-  {
-    src: "/images/cuts/cut-lineup-profile.png",
-    alt: "Crisp lineup and skin fade on thick curly hair",
-    width: 4,
   },
   {
     src: "/images/cuts/cut-textured-fade.png",
