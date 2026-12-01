@@ -10,6 +10,7 @@ import { Footer } from "@/components/layout/Footer";
 import { BookWidget } from "@/components/ui/BookWidget";
 import { siteUrl } from "@/lib/config/business";
 import "@fontsource/inter/400.css";
+import "@fontsource/inter/400-italic.css";
 import "@fontsource/inter/500.css";
 import "./globals.css";
 

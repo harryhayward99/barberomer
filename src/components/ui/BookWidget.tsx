@@ -5,23 +5,23 @@ export function BookWidget() {
     <>
       {/* Mobile: sticky Book + Call bar — matches ink header */}
       <div
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-30 sm:hidden"
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-50 sm:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
-        <div className="pointer-events-auto rounded-t border-t border-surface/15 bg-ink px-3 py-2.5">
+        <div className="hairline-white pointer-events-auto border-t bg-ink px-3 py-2.5">
           <div className="mx-auto grid max-w-lg grid-cols-2 gap-2.5">
             <a
               href={business.bookingUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-barber px-3 text-[11px] font-medium uppercase tracking-[0.16em] text-surface transition-colors hover:bg-barber-deep"
+              className="inline-flex min-h-10 items-center justify-center gap-2 bg-barber px-3 text-[11px] font-medium uppercase tracking-[0.16em] text-surface transition-colors hover:bg-barber-deep"
             >
               <CalendarIcon />
               Book
             </a>
             <a
               href={telHref()}
-              className="inline-flex min-h-10 items-center justify-center gap-2 rounded-full bg-transparent px-3 text-[11px] font-medium uppercase tracking-[0.16em] text-surface shadow-[inset_0_0_0_1px_rgba(248,243,234,0.35)] transition-colors hover:bg-surface/10"
+              className="inline-flex min-h-10 items-center justify-center gap-2 bg-transparent px-3 text-[11px] font-medium uppercase tracking-[0.16em] text-surface shadow-[inset_0_0_0_1px_rgba(248,243,234,0.35)] transition-colors hover:bg-surface/10"
             >
               <PhoneIcon />
               Call

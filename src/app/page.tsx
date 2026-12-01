@@ -1,10 +1,6 @@
 import { pageMetadata } from "@/lib/config/seo";
 import type { Metadata } from "next";
-import { Hero } from "@/components/home/Hero";
-import { Location } from "@/components/home/Location";
-import { Reviews } from "@/components/home/Reviews";
-import { ServicesList } from "@/components/home/ServicesList";
-import { SectionDivider } from "@/components/ui/SectionDivider";
+import { ClubHome } from "@/components/home/ClubHome";
 
 export const metadata: Metadata = pageMetadata({
   path: "/",
@@ -16,13 +12,7 @@ export const metadata: Metadata = pageMetadata({
 export default function HomePage() {
   return (
     <>
-      <Hero />
-      <SectionDivider wash />
-      <ServicesList />
-      <SectionDivider wash />
-      <Reviews />
-      <SectionDivider wash />
-      <Location />
+      <ClubHome />
     </>
   );
 }

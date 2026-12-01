@@ -264,7 +264,7 @@ export const contactFaqs = [
   {
     question: "What are your opening hours?",
     answer:
-      "Monday–Wednesday 09:00–19:30, Thursday–Friday 09:00–20:00, Saturday 08:30–18:30, Sunday 10:00–17:30.",
+      "Monday–Wednesday 09:00–19:30, Thursday–Friday 09:00–20:00, Saturday 09:00–19:00, Sunday 10:00–18:00.",
   },
   {
     question: "Do you take card payments?",

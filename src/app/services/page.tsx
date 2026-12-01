@@ -22,8 +22,8 @@ export default function ServicesPage() {
       />
       <ServicesList
         pageStart
-        heading="Services & prices."
-        intro="Straightforward menu. Sensible prices. Book a slot or call Omer if you would rather just come in."
+        heading="Prices & Services"
+        intro="Pick a service and book that time. The price on the menu is the price you pay."
       />
     </>
   );

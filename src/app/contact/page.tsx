@@ -7,8 +7,6 @@ import {
 import type { Metadata } from "next";
 import { ContactBoard } from "@/components/contact/ContactBoard";
 import { ContactFaq } from "@/components/contact/ContactFaq";
-import { HoursStatus } from "@/components/home/HoursStatus";
-import { SectionDivider } from "@/components/ui/SectionDivider";
 
 export const metadata: Metadata = pageMetadata({
   path: "/contact",
@@ -34,9 +32,6 @@ export default function ContactPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
       <ContactBoard />
-      <SectionDivider />
-      <HoursStatus />
-      <SectionDivider />
       <ContactFaq />
     </>
   );
