@@ -110,23 +110,33 @@ export function ClubHome() {
           aria-hidden
         />
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-[46%] bg-gradient-to-b from-ink via-ink/75 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[32%] bg-gradient-to-b from-ink via-ink/75 to-transparent"
           aria-hidden
         />
         <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-24 pt-[calc(5.5rem+env(safe-area-inset-top))] sm:justify-center sm:px-8 sm:pb-8 sm:pt-[calc(6.5rem+env(safe-area-inset-top))]">
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-surface/75 sm:text-[12px]">
-            Kenilworth · Warwickshire · Since {business.established}
+          <p className="text-[12.5px] font-medium uppercase leading-none tracking-[0.22em] text-surface/75 sm:text-[13.5px]">
+            Kenilworth
+            <span
+              className="hero-sep mx-[0.45em] inline-block rounded-full bg-barber"
+              aria-hidden
+            />
+            Warwickshire
+            <span
+              className="hero-sep mx-[0.45em] inline-block rounded-full bg-barber"
+              aria-hidden
+            />
+            Since {business.established}
           </p>
           <h1 className="mt-3 font-heading text-[clamp(2.35rem,5.4vw,4.25rem)] font-medium leading-[0.95] tracking-[-0.03em] text-surface sm:mt-4">
             <span className="block">Modern Turkish</span>
-            <span className="mt-1 block italic">Barbering</span>
+            <span className="mt-1 block">Barbering</span>
           </h1>
           <p className="mt-4 max-w-md text-base leading-7 text-surface/80 sm:mt-5 sm:text-lg sm:leading-8">
             Experience the art of Turkish barbering. Precision haircuts, skin
             fades and traditional grooming in Kenilworth.
           </p>
           <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-surface/80 sm:mt-5">
-            <span className="tracking-[0.14em] text-barber" aria-hidden>
+            <span className="tracking-[0.14em] text-[#e4c15a]" aria-hidden>
               ★★★★★
             </span>
             <span className="font-semibold text-surface">{business.rating}</span>

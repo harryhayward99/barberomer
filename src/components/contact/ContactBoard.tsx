@@ -27,7 +27,7 @@ export function ContactBoard() {
           style={{ borderColor: "rgba(32, 25, 15, 0.16)" }}
         >
           <div className="border-b px-6 py-8 sm:border-b-0 sm:border-r sm:px-9 sm:py-10" style={{ borderColor: "rgba(32, 25, 15, 0.16)" }}>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-barber">
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.34em] text-barber">
               Address
             </p>
             <p className="mt-4 font-heading text-[28px] font-semibold leading-none">
@@ -68,7 +68,7 @@ export function ContactBoard() {
           </div>
 
           <div className="px-6 py-8 sm:px-9 sm:py-10">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-barber">
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.34em] text-barber">
               Opening hours
             </p>
             <ul className="mt-5 space-y-0">

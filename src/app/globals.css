@@ -34,6 +34,14 @@
   border: 1px solid #fff !important;
 }
 
+/* Cap-centered separators for the hero eyebrow */
+.hero-sep {
+  width: 0.35em;
+  height: 0.35em;
+  vertical-align: middle;
+  transform: translateY(-0.08em);
+}
+
 .hairline-white {
   position: relative;
   border-width: 0 !important;
@@ -318,8 +326,8 @@ p {
 
 .club-menu .signature .tagline {
   font-family: Inter, system-ui, sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.28em;
+  font-size: 11.5px;
+  letter-spacing: 0.34em;
   text-transform: uppercase;
   color: #7d2c2c;
   font-weight: 600;
@@ -419,10 +427,10 @@ p {
 .club-menu .menu-grp h4 {
   font-family: Inter, system-ui, sans-serif;
   font-size: 11.5px;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.34em;
   text-transform: uppercase;
   color: #7d2c2c;
-  font-weight: 700;
+  font-weight: 600;
   padding-bottom: 12px;
   margin-bottom: 6px;
   border-bottom: 1px solid rgba(32, 25, 15, 0.2);
@@ -693,7 +701,9 @@ p {
 
 .craft-pts b {
   font-family: Inter, system-ui, sans-serif;
-  font-size: 15.5px;
+  font-size: 11.5px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
   color: #f8f3ea;
   font-weight: 600;
   display: block;
@@ -786,8 +796,8 @@ p {
 
 .barber-card .tagline {
   font-family: Inter, system-ui, sans-serif;
-  font-size: 11px;
-  letter-spacing: 0.28em;
+  font-size: 11.5px;
+  letter-spacing: 0.34em;
   text-transform: uppercase;
   color: #7d2c2c;
   font-weight: 600;

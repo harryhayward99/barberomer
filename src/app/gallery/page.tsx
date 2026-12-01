@@ -24,10 +24,10 @@ export default function GalleryPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <p className="text-[12px] font-medium uppercase tracking-[0.22em] text-barber">
+      <p className="text-[11.5px] font-semibold uppercase tracking-[0.34em] text-barber">
         The chair
       </p>
-      <h1 className="mt-4 max-w-xl font-heading text-[clamp(2.2rem,5vw,3.6rem)] leading-[1.05] tracking-tight">
+      <h1 className="mt-4 max-w-xl font-heading text-[clamp(2.2rem,5vw,3.6rem)] font-medium leading-[1.05] tracking-tight">
         Sharp fades take patience.
       </h1>
       <p className="mt-5 max-w-md text-base leading-7 text-muted sm:text-lg sm:leading-8">

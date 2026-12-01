@@ -14,7 +14,7 @@ export const sectionPadBottom = "pb-[72px] lg:pb-[104px]";
 export const sectionPad = sectionPadY;
 
 export const eyebrowClass =
-  "text-[12px] font-medium uppercase tracking-[0.18em] text-muted sm:text-[13px]";
+  "text-[11.5px] font-semibold uppercase tracking-[0.34em] text-barber";
 
 /**
  * One shared lift shadow — buttons on page cream, header bar, panels.
