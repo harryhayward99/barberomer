@@ -113,7 +113,7 @@ export function ClubHome() {
           className="pointer-events-none absolute inset-x-0 top-0 h-[46%] bg-gradient-to-b from-ink via-ink/75 to-transparent"
           aria-hidden
         />
-        <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-24 pt-24 sm:justify-center sm:px-8 sm:pb-8 sm:pt-24">
+        <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-24 pt-[calc(5.5rem+env(safe-area-inset-top))] sm:justify-center sm:px-8 sm:pb-8 sm:pt-[calc(6.5rem+env(safe-area-inset-top))]">
           <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-surface/75 sm:text-[12px]">
             Kenilworth · Warwickshire · Since {business.established}
           </p>

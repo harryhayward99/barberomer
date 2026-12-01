@@ -19,20 +19,11 @@ const nav = [
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const isHome = pathname === "/";
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
-
-  useEffect(() => {
-    if (!isHome) return;
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [isHome]);
 
   useEffect(() => {
     if (!open) return;
@@ -46,23 +37,21 @@ export function Header() {
     };
   }, [open]);
 
-  const transparent = isHome && !scrolled && !open;
-
   return (
     <>
     <header
-      className={cn(
-        "fixed inset-x-0 top-0 z-40 pt-[env(safe-area-inset-top)] text-surface transition-colors duration-300 xl:border-b-0",
-        transparent ? "border-b-0 bg-transparent" : "hairline-white border-b bg-ink",
-        open && "hairline-white border-b bg-ink",
-      )}
+      className="hairline-white fixed inset-x-0 top-0 z-[100] border-b bg-ink pt-[env(safe-area-inset-top)] text-surface xl:border-b-0"
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        right: 0,
+        zIndex: 100,
+        transform: "translateZ(0)",
+        WebkitTransform: "translateZ(0)",
+      }}
     >
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 bg-ink"
-        style={{ height: "env(safe-area-inset-top, 0px)" }}
-        aria-hidden
-      />
-      <div className="relative z-50 mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-3 sm:h-[4.75rem] sm:px-8">
+      <div className="relative z-[101] mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-3 sm:h-[4.75rem] sm:px-8">
         <Link href="/" className="flex items-center gap-2.5">
           <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden sm:h-[3.5rem] sm:w-[3.5rem]">
             <Image
@@ -169,7 +158,7 @@ export function Header() {
 
       {open ? (
         <div
-          className="fixed inset-0 z-40 flex h-dvh w-full flex-col overflow-hidden overscroll-none bg-ink pt-16 pb-[calc(4.25rem+env(safe-area-inset-bottom))] xl:hidden sm:pt-[4.75rem]"
+          className="fixed inset-0 z-40 flex h-dvh w-full flex-col overflow-hidden overscroll-none bg-ink pt-[calc(4rem+env(safe-area-inset-top))] pb-[calc(4.25rem+env(safe-area-inset-bottom))] xl:hidden sm:pt-[calc(4.75rem+env(safe-area-inset-top))]"
         >
           <div className="flex h-full flex-col justify-between overflow-hidden px-6 pb-6 pt-6 sm:pt-8">
             <div>
@@ -209,12 +198,16 @@ export function Header() {
         </div>
       ) : null}
     </header>
-    {!isHome ? (
-      <div
-        className="h-[calc(4rem+env(safe-area-inset-top))] sm:h-[calc(4.75rem+env(safe-area-inset-top))]"
-        aria-hidden
-      />
-    ) : null}
+    {/* Keeps page content below the fixed header on every route */}
+    <div
+      className={cn(
+        "shrink-0",
+        isHome
+          ? "h-0"
+          : "h-[calc(4rem+env(safe-area-inset-top))] sm:h-[calc(4.75rem+env(safe-area-inset-top))]",
+      )}
+      aria-hidden
+    />
     </>
   );
 }
