@@ -95,7 +95,7 @@ export function ClubHome() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[center_30%] brightness-[1.1] saturate-[1.4] sm:hidden"
+          className="object-cover object-[center_30%] brightness-[1.04] saturate-[1.2] sm:hidden"
         />
         <Image
           src="/images/hero-desktop.jpg"
