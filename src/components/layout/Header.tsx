@@ -76,7 +76,7 @@ export function Header() {
         />
         <div className="relative z-[102] mx-auto flex h-[4.75rem] max-w-[1180px] items-center justify-between gap-3 px-[25px] sm:h-[5.25rem] sm:px-8">
           <Link href="/" aria-label="Barber Omer Kenilworth" className="flex min-w-0 items-center gap-2.5">
-            <span className="inline-flex h-[3.75rem] w-[3.75rem] shrink-0 items-center justify-center sm:h-16 sm:w-16">
+            <span className="hidden h-[3.75rem] w-[3.75rem] shrink-0 items-center justify-center sm:inline-flex sm:h-16 sm:w-16">
               <Image
                 src="/images/logo-header-white.png"
                 alt=""
@@ -86,11 +86,16 @@ export function Header() {
                 priority
               />
             </span>
-            <span className="hidden min-w-0 flex-col gap-0.5 sm:flex">
-              <span className="header-wordmark truncate text-[16px] sm:text-[20px]">
+            <span className="ml-[10px] flex min-w-0 flex-col justify-center gap-1 sm:ml-0 sm:gap-0.5">
+              <span className="header-wordmark text-[22px] leading-none sm:truncate sm:text-[20px] sm:leading-[1.08]">
                 Barber Omer
               </span>
-              <span className={cn("kicker text-[10px] leading-none sm:text-[12px]", transparent ? "text-surface/55" : "text-ink/55")}>
+              <span
+                className={cn(
+                  "kicker text-[14.5px] leading-none sm:text-[12px]",
+                  transparent ? "text-surface/75 sm:text-surface/55" : "text-ink/70 sm:text-ink/55",
+                )}
+              >
                 Kenilworth
               </span>
             </span>

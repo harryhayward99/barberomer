@@ -130,13 +130,18 @@ export function ClubHome() {
         />
         </div>
         <div className="absolute inset-[20px] flex flex-col justify-end pb-[calc(84px+env(safe-area-inset-bottom))] text-center sm:relative sm:inset-auto sm:mx-auto sm:h-full sm:max-w-7xl sm:justify-center sm:px-8 sm:pb-8 sm:pt-[calc(6.5rem+env(safe-area-inset-top))] sm:text-left">
-          <p className="hero-place text-[11.5px] leading-none text-surface/75 sm:text-[13.5px]">
+          <p className="hero-place whitespace-nowrap text-[11.5px] leading-none text-surface/75 sm:text-[13.5px]">
+            Barber Omer
+            <span
+              className="hero-sep mx-[0.45em] inline-block rounded-full bg-[#e05858]"
+              aria-hidden
+            />
             Warwickshire
             <span
               className="hero-sep mx-[0.45em] inline-block rounded-full bg-[#e05858]"
               aria-hidden
             />
-            Since {business.established}
+            {business.established}
           </p>
           <h1 className="mt-3 font-heading text-[40px] font-medium leading-[1.05] tracking-tight text-surface sm:mt-4 lg:text-[50px]">
             <span className="block">Turkish Barber</span>
