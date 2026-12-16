@@ -5,16 +5,16 @@ export function ContactFaq() {
   return (
     <section
       aria-labelledby="contact-faq-heading"
-      className={cn("bg-[#1c1c1c] text-surface", sectionPadY)}
+      className={cn("bg-cream text-ink", sectionPadY)}
     >
       <div className="mx-auto max-w-[1180px] px-6">
         <div className="mx-auto max-w-[620px] text-center">
-          <p className="kicker text-[11.5px] text-surface/70">
+          <p className="kicker text-[11.5px] text-ink/70">
             Questions
           </p>
           <h2
             id="contact-faq-heading"
-            className="display mt-3 text-surface"
+            className="display mt-3 text-ink"
           >
             Before you visit.
           </h2>
@@ -23,12 +23,12 @@ export function ContactFaq() {
           {contactFaqs.map((item) => (
             <div
               key={item.question}
-              className="border-b border-white/10 py-6"
+              className="border-b border-ink/10 py-6"
             >
-              <dt className="header-wordmark text-[22px] leading-snug text-surface">
+              <dt className="header-wordmark text-[22px] leading-snug text-ink">
                 {item.question}
               </dt>
-              <dd className="mt-3 text-[15.5px] leading-7 text-surface/70">{item.answer}</dd>
+              <dd className="mt-3 text-[15.5px] leading-7 text-ink/70">{item.answer}</dd>
             </div>
           ))}
         </dl>

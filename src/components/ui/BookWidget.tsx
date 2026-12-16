@@ -22,7 +22,7 @@ export function BookWidget() {
     }
 
     const update = () => {
-      const barTop = window.innerHeight - 61;
+      const barTop = window.innerHeight - 82;
       setOverHero(hero.getBoundingClientRect().bottom > barTop);
     };
 
@@ -45,7 +45,7 @@ export function BookWidget() {
         <div
           className={cn(
             "pointer-events-auto border-t transition-colors duration-300",
-            overHero ? "bg-transparent px-[25px] pt-2.5 pb-[25px]" : "bg-[#1c1c1c] px-3 py-2.5",
+            overHero ? "bg-transparent px-[34px] pt-2.5 pb-[34px]" : "bg-cream px-3 py-2.5",
           )}
           style={{
             borderColor: overHero ? "transparent" : "rgba(224, 88, 88, 0.45)",
@@ -56,14 +56,19 @@ export function BookWidget() {
               href={business.bookingUrl}
               target="_blank"
               rel="noreferrer"
-              className="hero-btn inline-flex h-10 items-center justify-center gap-2 rounded-full bg-barber px-4 text-[13px] text-surface transition-colors hover:bg-barber-deep"
+              className="hero-btn inline-flex h-12 items-center justify-center gap-2 rounded-full bg-barber px-4 text-[13px] text-surface transition-colors hover:bg-barber-deep"
             >
               <CalendarIcon className="h-4 w-4 shrink-0" />
               <span className="hero-btn-label">Book</span>
             </a>
             <a
               href={telHref()}
-              className="hero-btn inline-flex h-10 items-center justify-center gap-2 rounded-full bg-transparent px-4 text-[13px] text-surface shadow-[inset_0_0_0_1px_rgba(248,243,234,0.35)] transition-colors hover:bg-surface/10"
+              className={cn(
+                "hero-btn inline-flex h-12 items-center justify-center gap-2 rounded-full bg-transparent px-4 text-[13px] transition-colors",
+                overHero
+                  ? "text-surface shadow-[inset_0_0_0_1px_rgba(248,243,234,0.35)] hover:bg-surface/10"
+                  : "text-ink shadow-[inset_0_0_0_1px_rgba(28,24,21,0.28)] hover:bg-ink/5",
+              )}
             >
               <PhoneIcon className="h-4 w-4 shrink-0" />
               <span className="hero-btn-label">Call</span>

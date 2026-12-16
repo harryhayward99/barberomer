@@ -10,12 +10,18 @@ const footerNav: { href: string; label: string; external?: boolean }[] = [
 
 export function Footer() {
   return (
-    <footer className="hairline-muted border-t bg-[#1c1c1c] text-surface">
+    <footer className="hairline-muted border-t bg-cream text-ink">
       <div className="mx-auto flex max-w-[1180px] flex-col gap-8 px-6 py-10 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="header-wordmark text-[22px] text-surface">Barber Omer</p>
+          <p className="header-wordmark text-[22px] text-ink">Barber Omer</p>
+          <p className="mt-2 text-sm leading-6 text-ink/60">
+            {business.address.line1}, {business.address.city}
+          </p>
+          <p className="mt-1 text-sm leading-6 text-ink/50">
+            Also visited from Leamington Spa, Warwick and Coventry
+          </p>
         </div>
-        <nav className="kicker flex flex-wrap gap-x-5 gap-y-3 text-[12px] text-surface/75">
+        <nav className="kicker flex flex-wrap gap-x-5 gap-y-3 text-[12px] text-ink/75">
           {footerNav.map((item) => (
             <Link
               key={item.href}
@@ -35,8 +41,8 @@ export function Footer() {
           </a>
         </nav>
       </div>
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-[1180px] flex-col gap-3 px-6 py-5 text-sm text-surface/50 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-ink/10">
+        <div className="mx-auto flex max-w-[1180px] flex-col gap-3 px-6 py-5 text-sm text-ink/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Barber Omer</p>
           <div className="flex flex-wrap gap-5">
             <Link href="/privacy" className="transition-colors duration-300 hover:text-[#e05858]">

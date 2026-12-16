@@ -34,9 +34,9 @@ export default async function ConfirmedPage({
 
   if (!booking || booking.status !== "confirmed") {
     return (
-      <section className="mx-auto max-w-3xl px-6 py-[72px] text-surface sm:px-8">
-        <h1 className="display text-surface">Payment still pending.</h1>
-        <p className="mt-5 text-lg text-surface/75">
+      <section className="mx-auto max-w-3xl px-6 py-[72px] text-ink sm:px-8">
+        <h1 className="display text-ink">Payment still pending.</h1>
+        <p className="mt-5 text-lg text-ink/75">
           If you have just paid, give it a moment and refresh. If anything looks
           wrong, call Omer and he will sort it.
         </p>
@@ -48,16 +48,16 @@ export default async function ConfirmedPage({
   }
 
   return (
-    <section className="mx-auto max-w-3xl px-6 py-[72px] text-surface sm:px-8">
+    <section className="mx-auto max-w-3xl px-6 py-[72px] text-ink sm:px-8">
       <p className="kicker text-[11.5px] text-[#e05858]">
         Confirmed
       </p>
-      <h1 className="display mt-4 text-surface">
+      <h1 className="display mt-4 text-ink">
         You&apos;re booked.
       </h1>
       <p className="mt-8 text-2xl">{booking.serviceName}</p>
-      <p className="mt-3 text-lg text-surface/75">{formatFriendlyDateTime(booking.startIso)}</p>
-      <p className="mt-8 leading-8 text-surface/75">
+      <p className="mt-3 text-lg text-ink/75">{formatFriendlyDateTime(booking.startIso)}</p>
+      <p className="mt-8 leading-8 text-ink/75">
         Barber Omer
         <br />
         {business.address.line1}

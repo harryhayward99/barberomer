@@ -20,7 +20,7 @@ function BookInner({
   searchParams: { service?: string; cancelled?: string };
 }) {
   return (
-    <section className="bg-[#1c1c1c] px-5 py-10 sm:px-8 sm:py-14">
+    <section className="bg-cream px-5 py-10 sm:px-8 sm:py-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}

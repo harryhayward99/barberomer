@@ -17,20 +17,20 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
 
 export default function GalleryPage() {
   return (
-    <section className={`bg-[#1c1c1c] text-surface ${pageStartPad} ${sectionPadBottom}`}>
+    <section className={`bg-cream text-ink ${pageStartPad} ${sectionPadBottom}`}>
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <p className="kicker text-[11.5px] text-surface/70">
+      <p className="kicker text-[11.5px] text-ink/70">
         The chair
       </p>
-      <h1 className="display mt-4 max-w-xl text-surface">
+      <h1 className="display mt-4 max-w-xl text-ink">
         Sharp fades take patience.
       </h1>
-      <p className="mt-5 max-w-md text-base leading-7 text-surface/75 sm:text-lg sm:leading-8">
-        Real cuts from Common Lane. Skin fades, crops and hot-towel finishes.
+      <p className="mt-5 max-w-md text-base leading-7 text-ink/75 sm:text-lg sm:leading-8">
+        Real cuts from the Kenilworth chair on Common Lane. Skin fades, crops and hot-towel finishes.
       </p>
 
       <GalleryGrid />

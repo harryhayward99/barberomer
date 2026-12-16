@@ -6,7 +6,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/services",
   title: "Haircut & skin fade prices in Kenilworth",
   description:
-    "Haircut, skin fade, beard trim and hot towel shave prices at Barber Omer, 40 Common Lane, Kenilworth. Book online or call 07305 421210.",
+    "Haircut, skin fade and hot towel shave prices at Barber Omer, Kenilworth. The Common Lane shop is a short drive from Leamington Spa and Warwick.",
 });
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
@@ -23,7 +23,7 @@ export default function ServicesPage() {
       <ServicesList
         pageStart
         heading="Prices & Services"
-        intro="Pick a service and book that time. The price on the menu is the price you pay."
+        intro="Haircuts, skin fades and hot-towel work at 40 Common Lane, Kenilworth. The price on the menu is the price you pay."
       />
     </>
   );

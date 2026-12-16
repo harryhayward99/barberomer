@@ -27,7 +27,7 @@ function StatusLight({ open }: { open: boolean }) {
           <span className="relative h-2.5 w-2.5 bg-[#3DDC78]" />
         </>
       ) : (
-        <span className="h-2.5 w-2.5 bg-surface/35" />
+        <span className="h-2.5 w-2.5 bg-ink/25" />
       )}
     </span>
   );
@@ -63,24 +63,24 @@ export function HoursStatus() {
     <section
       id="hours"
       className={cn(
-        "scroll-mt-28 bg-[#1c1c1c] text-surface",
+        "scroll-mt-28 bg-cream text-ink",
         sectionPadY,
       )}
     >
       <div className="mx-auto grid max-w-7xl items-start gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
-          <p className="kicker text-[11.5px] text-surface/70">Hours</p>
-          <h2 className="display mt-4 text-surface">Open 7 days.</h2>
+          <p className="kicker text-[11.5px] text-ink/70">Hours</p>
+          <h2 className="display mt-4 text-ink">Open 7 days.</h2>
         </div>
-        <ul className="border-t border-white/10 lg:col-span-7">
+        <ul className="border-t border-ink/10 lg:col-span-7">
           {displayHours.map((row) => {
             const isToday = row.day === today;
             return (
               <li
                 key={row.day}
                 className={cn(
-                  "flex items-center justify-between gap-4 border-b border-white/10 py-4 text-lg",
-                  isToday ? "text-surface" : "text-surface/60",
+                  "flex items-center justify-between gap-4 border-b border-ink/10 py-4 text-lg",
+                  isToday ? "text-ink" : "text-ink/60",
                 )}
               >
                 <span className="flex items-center gap-3">
@@ -89,13 +89,13 @@ export function HoursStatus() {
                     <span
                       className={cn(
                         "block font-medium",
-                        isToday && "text-surface",
+                        isToday && "text-ink",
                       )}
                     >
                       {row.day}
                     </span>
                     {isToday ? (
-                      <span className="kicker mt-0.5 block text-[11px] text-surface/55">
+                      <span className="kicker mt-0.5 block text-[11px] text-ink/55">
                         {line}
                       </span>
                     ) : null}

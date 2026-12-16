@@ -14,7 +14,7 @@ const ogImage = {
 export const openGraph = {
   title: "Barber Omer | Barber in Kenilworth",
   description:
-    "Modern Turkish barbering at 40 Common Lane, Kenilworth. Skin fades, haircuts and beard work since 2015 — fair prices, friendly chair.",
+    "Turkish barber at 40 Common Lane, Kenilworth. Skin fades, haircuts and hot towel shaves since 2015. A short drive from Leamington Spa, Warwick and Coventry.",
   locale: "en_GB",
   type: "website" as const,
   siteName: business.name,
@@ -45,6 +45,19 @@ function openingHoursStrings() {
     byKey.set(key, existing ? `${existing},${code}` : code);
   }
   return [...byKey.entries()].map(([span, days]) => `${days} ${span}`);
+}
+
+const nearbyCities = new Set(["Leamington Spa", "Warwick", "Coventry"]);
+
+function areasServed() {
+  return [
+    { "@type": "City" as const, name: "Kenilworth" },
+    ...business.nearbyAreas.map((name) => ({
+      "@type": (nearbyCities.has(name) ? "City" : "Place") as "City" | "Place",
+      name,
+    })),
+    { "@type": "AdministrativeArea" as const, name: "Warwickshire" },
+  ];
 }
 
 function priceRange() {
@@ -107,12 +120,7 @@ export function buildLocalBusinessJsonLd() {
       longitude: -1.56068,
     },
     hasMap: business.directionsUrl,
-    areaServed: [
-      { "@type": "City", name: "Kenilworth" },
-      { "@type": "City", name: "Leamington Spa" },
-      { "@type": "City", name: "Warwick" },
-      { "@type": "AdministrativeArea", name: "Warwickshire" },
-    ],
+    areaServed: areasServed(),
     openingHours: openingHoursStrings(),
     openingHoursSpecification: openingHoursSpecification(),
     sameAs: [business.instagram, business.googleReviewsUrl],
@@ -134,7 +142,7 @@ export function buildLocalBusinessJsonLd() {
         name: service.name,
         description: service.description,
         provider: { "@id": `${siteUrl}/#salon` },
-        areaServed: business.address.city,
+        areaServed: areasServed(),
       },
     })),
     hasOfferCatalog: {
@@ -257,6 +265,11 @@ export const contactFaqs = [
       "The shop is at 40 Common Lane, Kenilworth CV8 2EQ. Parking is available nearby.",
   },
   {
+    question: "Can I visit from Leamington Spa, Warwick or Coventry?",
+    answer:
+      "Yes. The only shop is in Kenilworth, at 40 Common Lane. It is a short drive from Leamington Spa, Warwick and Coventry, and from Balsall Common, Cubbington, Stoneleigh, Leek Wootton, Burton Green, Hatton and Whitnash.",
+  },
+  {
     question: "How much does a haircut cost?",
     answer:
       "Haircuts and grooming start from £10, with most adult cuts around £15–£22 and fuller packages up to £40. See the services page for the full menu.",
@@ -355,6 +368,12 @@ export const rootMetadataExtras: Pick<
     "kids haircut Kenilworth",
     "Barber Omer",
     "barber Warwickshire",
+    "barber near Leamington Spa",
+    "haircut Leamington Spa",
+    "barber near Warwick",
+    "haircut Warwick",
+    "barber near Coventry",
+    "barber CV8",
     "book barber Kenilworth",
   ],
   authors: [{ name: business.name, url: siteUrl }],

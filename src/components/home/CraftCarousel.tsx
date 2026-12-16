@@ -79,7 +79,7 @@ export function CraftCarousel() {
           })}
         </div>
       </div>
-      <div className="mt-5 flex items-center justify-center gap-2" role="tablist" aria-label="Cut photos">
+      <div className="mt-5 flex items-center justify-center" role="tablist" aria-label="Cut photos">
         {slides.map((image, i) => (
           <button
             key={image.src}
@@ -88,10 +88,14 @@ export function CraftCarousel() {
             aria-selected={i === index}
             aria-label={`Photo ${i + 1} of ${slides.length}`}
             onClick={() => go(i)}
-            className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${
-              i === index ? "w-5 bg-[#e05858]" : "w-1.5 bg-surface/35"
-            }`}
-          />
+            className="inline-flex h-11 w-8 items-center justify-center"
+          >
+            <span
+              className={`block rounded-full transition-[width,background-color] duration-300 ${
+                i === index ? "h-2 w-7 bg-[#e05858]" : "h-2 w-2 bg-ink/40"
+              }`}
+            />
+          </button>
         ))}
       </div>
       {open ? (

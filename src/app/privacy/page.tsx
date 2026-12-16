@@ -11,10 +11,10 @@ export const metadata: Metadata = pageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <section className="mx-auto max-w-2xl px-6 py-[72px] text-surface sm:px-8 lg:py-[104px]">
+    <section className="mx-auto max-w-2xl px-6 py-[72px] text-ink sm:px-8 lg:py-[104px]">
       <p className="kicker text-[11.5px] text-[#e05858]">Privacy</p>
-      <h1 className="display mt-4 text-surface">Privacy Policy</h1>
-      <div className="mt-8 space-y-5 text-[16px] leading-8 text-surface/75">
+      <h1 className="display mt-4 text-ink">Privacy Policy</h1>
+      <div className="mt-8 space-y-5 text-[16px] leading-8 text-ink/75">
         <p>
           Barber Omer collects only what is needed to run your appointment: your
           name, mobile number, email and any notes you choose to leave.

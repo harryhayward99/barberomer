@@ -60,7 +60,8 @@ export function Header() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-[100] text-surface transition-[padding] duration-500 ease-out motion-reduce:transition-none",
+          "fixed inset-x-0 top-0 z-[100] transition-[padding,color] duration-500 ease-out motion-reduce:transition-none",
+          transparent ? "text-surface" : "text-ink",
           transparent ? "pt-[15px] sm:pt-0" : "pt-0",
         )}
       >
@@ -69,27 +70,27 @@ export function Header() {
             "pointer-events-none absolute inset-0 transition-[background-color,box-shadow] duration-500 ease-out motion-reduce:transition-none",
             transparent
               ? "bg-transparent shadow-none"
-              : "bg-[#1c1c1c]/95 shadow-[0_1px_0_rgba(248,243,234,0.08)] backdrop-blur-md",
+              : "bg-cream/95 shadow-[0_1px_0_rgba(28,24,21,0.08)] backdrop-blur-md",
           )}
           aria-hidden
         />
-        <div className="relative z-[102] mx-auto flex h-16 max-w-[1180px] items-center justify-between gap-3 px-[25px] sm:h-[4.75rem] sm:px-8">
-          <Link href="/" className="flex min-w-0 items-center gap-2.5">
-            <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center sm:h-14 sm:w-14">
+        <div className="relative z-[102] mx-auto flex h-[4.75rem] max-w-[1180px] items-center justify-between gap-3 px-[25px] sm:h-[5.25rem] sm:px-8">
+          <Link href="/" aria-label="Barber Omer Kenilworth" className="flex min-w-0 items-center gap-2.5">
+            <span className="inline-flex h-[3.75rem] w-[3.75rem] shrink-0 items-center justify-center sm:h-16 sm:w-16">
               <Image
                 src="/images/logo-header-white.png"
                 alt=""
                 width={56}
                 height={56}
-                className="h-full w-full object-contain"
+                className={cn("h-full w-full object-contain", !transparent && "brightness-0")}
                 priority
               />
             </span>
-            <span className="flex min-w-0 flex-col gap-0.5">
-              <span className="header-wordmark truncate text-[16px] text-surface sm:text-[18px]">
+            <span className="hidden min-w-0 flex-col gap-0.5 sm:flex">
+              <span className="header-wordmark truncate text-[16px] sm:text-[20px]">
                 Barber Omer
               </span>
-              <span className="kicker text-[10px] leading-none text-surface/55 sm:text-[11px]">
+              <span className={cn("kicker text-[10px] leading-none sm:text-[12px]", transparent ? "text-surface/55" : "text-ink/55")}>
                 Kenilworth
               </span>
             </span>
@@ -104,7 +105,11 @@ export function Header() {
                   href={item.href}
                   className={cn(
                     "kicker text-[12px] transition-colors duration-300",
-                    active ? "text-[#e05858]" : "text-surface/65 hover:text-surface",
+                    active
+                      ? "text-[#e05858]"
+                      : transparent
+                        ? "text-surface/65 hover:text-surface"
+                        : "text-ink/65 hover:text-ink",
                   )}
                 >
                   {item.label}
@@ -118,21 +123,24 @@ export function Header() {
               href={business.bookingUrl}
               target="_blank"
               rel="noreferrer"
-              className="hero-btn inline-flex h-10 items-center justify-center rounded-full bg-barber px-3.5 text-[11px] text-surface transition-colors duration-300 hover:bg-barber-deep sm:h-11 sm:px-5 sm:text-[12px]"
+              className="hero-btn inline-flex h-12 items-center justify-center rounded-full bg-barber px-5 text-[13px] text-surface transition-colors duration-300 hover:bg-barber-deep sm:px-6"
             >
               <span className="hero-btn-label">Book</span>
             </a>
             <button
               type="button"
               className={cn(
-                "inline-flex h-10 w-10 items-center justify-center rounded-full text-surface shadow-[inset_0_0_0_1px_rgba(248,243,234,0.35)] transition-colors duration-300 hover:bg-surface/10 sm:h-11 sm:w-11 xl:hidden",
+                "inline-flex h-12 w-12 items-center justify-center rounded-full transition-colors duration-300 xl:hidden",
+                transparent
+                  ? "text-surface shadow-[inset_0_0_0_1px_rgba(248,243,234,0.35)] hover:bg-surface/10"
+                  : "text-ink shadow-[inset_0_0_0_1px_rgba(28,24,21,0.28)] hover:bg-ink/5",
                 open && "bg-surface text-ink shadow-none",
               )}
               aria-expanded={open}
               aria-label={open ? "Close menu" : "Open menu"}
               onClick={() => setOpen((value) => !value)}
             >
-              <svg viewBox="0 0 24 24" className="h-5 w-5 overflow-visible" fill="none" aria-hidden>
+              <svg viewBox="0 0 24 24" className="h-6 w-6 overflow-visible" fill="none" aria-hidden>
                 <g
                   className={cn(
                     "origin-center transition-all duration-300 ease-out motion-reduce:transition-none",
@@ -158,13 +166,13 @@ export function Header() {
 
         <div
           className={cn(
-            "fixed inset-0 z-[101] flex flex-col bg-[#1c1c1c] transition-opacity duration-500 ease-out motion-reduce:transition-none xl:hidden",
+            "fixed inset-0 z-[101] flex flex-col bg-cream text-ink transition-opacity duration-500 ease-out motion-reduce:transition-none xl:hidden",
             open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
           )}
           aria-hidden={!open}
           inert={!open}
         >
-          <div className="mx-auto flex h-full w-full max-w-[1180px] flex-col justify-between px-[25px] pt-[calc(5.5rem+env(safe-area-inset-top))] pb-[calc(2rem+env(safe-area-inset-bottom))] sm:px-8">
+          <div className="mx-auto flex h-full w-full max-w-[1180px] flex-col justify-between px-[25px] pt-[calc(6.75rem+env(safe-area-inset-top))] pb-[calc(2rem+env(safe-area-inset-bottom))] sm:px-8">
             <nav className="flex flex-col">
               {nav.map((item, index) => {
                 const active = pathname === item.href;
@@ -175,9 +183,9 @@ export function Header() {
                     tabIndex={open ? 0 : -1}
                     style={{ transitionDelay: open ? `${60 + index * 45}ms` : "0ms" }}
                     className={cn(
-                      "header-wordmark border-b border-white/10 py-3 text-[30px] transition-[opacity,transform,color] duration-500 ease-out motion-reduce:transition-none sm:text-[36px]",
+                      "header-wordmark border-b border-ink/10 py-3 text-[30px] transition-[opacity,transform,color] duration-500 ease-out motion-reduce:transition-none sm:text-[36px]",
                       open ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0",
-                      active ? "text-[#e05858]" : "text-surface hover:text-[#e05858]",
+                      active ? "text-[#e05858]" : "text-ink hover:text-[#e05858]",
                     )}
                   >
                     {item.label}
@@ -192,10 +200,10 @@ export function Header() {
               )}
             >
               <p className="kicker text-[11px] text-[#e05858]">Visit</p>
-              <p className="mt-3 text-[15px] leading-6 text-surface/75">
+              <p className="mt-3 text-[15px] leading-6 text-ink/75">
                 {business.address.line1}, {business.address.city}
               </p>
-              <a href={telHref()} className="mt-1 inline-block text-[15px] text-surface transition-colors duration-300 hover:text-[#e05858]">
+              <a href={telHref()} className="mt-1 inline-block text-[15px] text-ink transition-colors duration-300 hover:text-[#e05858]">
                 {business.phoneDisplay}
               </a>
               <div className="mt-5 grid grid-cols-2 gap-2.5">
@@ -204,14 +212,14 @@ export function Header() {
                   target="_blank"
                   rel="noreferrer"
                   tabIndex={open ? 0 : -1}
-                  className="hero-btn inline-flex h-11 items-center justify-center rounded-full bg-barber text-[12px] text-surface transition-colors duration-300 hover:bg-barber-deep"
+                  className="hero-btn inline-flex h-12 items-center justify-center rounded-full bg-barber text-[13px] text-surface transition-colors duration-300 hover:bg-barber-deep"
                 >
                   <span className="hero-btn-label">Book</span>
                 </a>
                 <a
                   href={telHref()}
                   tabIndex={open ? 0 : -1}
-                  className="hero-btn inline-flex h-11 items-center justify-center rounded-full text-[12px] text-surface shadow-[inset_0_0_0_1px_rgba(248,243,234,0.35)] transition-colors duration-300 hover:bg-surface/10"
+                  className="hero-btn inline-flex h-12 items-center justify-center rounded-full text-[13px] text-ink shadow-[inset_0_0_0_1px_rgba(28,24,21,0.28)] transition-colors duration-300 hover:bg-ink/5"
                 >
                   <span className="hero-btn-label">Call</span>
                 </a>

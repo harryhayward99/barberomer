@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/reviews",
   title: "Client reviews in Kenilworth",
   description:
-    "What Kenilworth clients say about Barber Omer — friendly Turkish barbering, precise cuts and fair prices on Common Lane.",
+    "Reviews of Barber Omer, the Kenilworth barber on Common Lane. Precise cuts, fair prices, and a shop people travel in for.",
 });
 
 const reviewsJsonLd = buildReviewsJsonLd();

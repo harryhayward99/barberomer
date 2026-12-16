@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact",
   title: "Contact & directions — Common Lane",
   description:
-    "Visit Barber Omer at 40 Common Lane, Kenilworth CV8 2EQ. Call 07305 421210, get directions, or book a haircut online any time.",
+    "Visit Barber Omer at 40 Common Lane, Kenilworth CV8 2EQ. A short drive from Leamington Spa, Warwick and Coventry. Call 07305 421210.",
 });
 
 const faqJsonLd = buildFaqJsonLd([...contactFaqs]);

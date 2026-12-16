@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import { CalendarDays, Scissors } from "lucide-react";
 import { CraftCarousel } from "@/components/home/CraftCarousel";
+import { NearbyAreas } from "@/components/home/NearbyAreas";
 import { ServicesList } from "@/components/home/ServicesList";
 import { Reviews } from "@/components/home/Reviews";
 import { business, telHref } from "@/lib/config/business";
@@ -85,8 +86,8 @@ function StatIcon({
 export function ClubHome() {
   return (
     <>
-      <div className="bg-[#1c1c1c]">
-      <section className="hero-frame relative h-[100svh] overflow-visible bg-[#1c1c1c] sm:overflow-hidden">
+      <div className="bg-cream">
+      <section className="hero-frame relative h-[100svh] overflow-visible bg-cream sm:overflow-hidden">
         <div className="absolute inset-[10px] overflow-hidden rounded-[16px] shadow-[0_2px_8px_rgba(0,0,0,0.35)] sm:inset-0 sm:rounded-none sm:shadow-none">
         <Image
           src="/images/hero-mobile.png"
@@ -94,7 +95,7 @@ export function ClubHome() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[center_30%] brightness-[0.9] saturate-[0.7] sepia-[0.18] sm:hidden"
+          className="object-cover object-[center_30%] brightness-[1.1] saturate-[1.4] sm:hidden"
         />
         <Image
           src="/images/hero-desktop.jpg"
@@ -104,14 +105,10 @@ export function ClubHome() {
           className="hidden object-cover object-right brightness-[0.72] saturate-[0.4] sm:block"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-black/10 sm:bg-transparent"
-          aria-hidden
-        />
-        <div
           className="pointer-events-none absolute inset-0 sm:hidden"
           style={{
             background:
-              "radial-gradient(ellipse 92% 70% at 42% 30%, transparent 0%, transparent 70%, rgba(0,0,0,0.08) 86%, rgba(0,0,0,0.26) 100%)",
+              "radial-gradient(ellipse 124% 78% at 50% 26%, transparent 0%, transparent 24%, rgba(0,0,0,0.58) 50%, rgba(0,0,0,0.3) 68%, transparent 92%)",
           }}
           aria-hidden
         />
@@ -120,11 +117,11 @@ export function ClubHome() {
           aria-hidden
         />
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-black from-[12%] via-black/70 via-[46%] to-transparent sm:h-[40%] sm:from-black/70 sm:via-black/20"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[48%] bg-gradient-to-t from-black from-[20%] via-black/55 via-[42%] to-transparent sm:h-[40%] sm:from-black/70 sm:from-[12%] sm:via-black/20 sm:via-[46%]"
           aria-hidden
         />
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-[24%] bg-gradient-to-b from-black via-black/55 to-transparent sm:h-[20%] sm:from-black/75 sm:via-black/25"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[18%] bg-gradient-to-b from-black via-black/45 to-transparent sm:h-[20%] sm:from-black/75 sm:via-black/25"
           aria-hidden
         />
         <div
@@ -132,7 +129,7 @@ export function ClubHome() {
           aria-hidden
         />
         </div>
-        <div className="absolute inset-[20px] flex flex-col justify-end pb-[calc(66px+env(safe-area-inset-bottom))] text-center sm:relative sm:inset-auto sm:mx-auto sm:h-full sm:max-w-7xl sm:justify-center sm:px-8 sm:pb-8 sm:pt-[calc(6.5rem+env(safe-area-inset-top))] sm:text-left">
+        <div className="absolute inset-[20px] flex flex-col justify-end pb-[calc(84px+env(safe-area-inset-bottom))] text-center sm:relative sm:inset-auto sm:mx-auto sm:h-full sm:max-w-7xl sm:justify-center sm:px-8 sm:pb-8 sm:pt-[calc(6.5rem+env(safe-area-inset-top))] sm:text-left">
           <p className="hero-place text-[11.5px] leading-none text-surface/75 sm:text-[13.5px]">
             Warwickshire
             <span
@@ -146,8 +143,8 @@ export function ClubHome() {
             <span className="block text-[#e05858]">Kenilworth</span>
           </h1>
           <p className="mt-4 max-w-md text-base leading-7 text-surface/80 sm:mt-5 sm:text-lg sm:leading-8">
-            Experience the art of Turkish barbering. Precision haircuts, skin
-            fades and traditional grooming in Kenilworth.
+            Precision haircuts, skin fades and hot-towel grooming at 40 Common
+            Lane, Kenilworth.
           </p>
           <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-surface/80 sm:mt-5 sm:justify-start">
             <span className="tracking-[0.14em] text-[#e4c15a]" aria-hidden>
@@ -176,12 +173,12 @@ export function ClubHome() {
       </section>
       </div>
 
-      <section className="stats-strip text-surface" aria-label="At a glance">
+      <section className="stats-strip text-ink" aria-label="At a glance">
         <ul className="stats-strip-grid mx-auto max-w-7xl">
           {stats.map(({ label, Icon, iconSrc, size }) => (
             <li key={label} className="stats-strip-item">
               <StatIcon Icon={Icon} iconSrc={iconSrc} size={size} />
-              <p className="kicker mt-3 text-[11px] text-surface/75">
+              <p className="kicker mt-3 text-[11px] text-ink/70">
                 {label}
               </p>
             </li>
@@ -189,13 +186,13 @@ export function ClubHome() {
         </ul>
       </section>
 
-      <section id="craft" className="bg-[#1c1c1c] text-surface">
+      <section id="craft" className="bg-cream text-ink">
         <div className="craft-split mx-auto max-w-[1180px] px-6 py-[72px] lg:py-[104px]">
           <div className="craft-copy craft-intro">
-            <p className="kicker text-[11.5px] text-surface/70">
+            <p className="kicker text-[11.5px] text-ink/70">
               The craft
             </p>
-            <h2 className="display mt-4 text-surface">
+            <h2 className="display mt-4 text-ink">
               A proper cut,
               <br />
               not a rush.
@@ -240,7 +237,7 @@ export function ClubHome() {
 
       <Reviews heading="Rated 4.9 in Kenilworth" />
 
-      <section className="bg-[#1c1c1c]">
+      <section className="bg-cream">
         <div className="mx-auto max-w-[1180px] px-6 pb-[72px] lg:pb-[104px]">
           <Link href="/about" className="barber-card">
             <span className="barber-card-top">
@@ -271,23 +268,26 @@ export function ClubHome() {
         </div>
       </section>
 
-      <section className="border-t border-[#e05858]/30 bg-[#1c1c1c] text-surface">
+      <section className="border-t border-[#e05858]/30 bg-cream text-ink">
         <div className="mx-auto grid max-w-[1180px] gap-12 px-6 py-[72px] lg:grid-cols-2 lg:gap-16 lg:py-[104px]">
           <div>
-            <p className="kicker text-[11.5px] text-surface/70">
+            <p className="kicker text-[11.5px] text-ink/70">
               Kenilworth
             </p>
-            <h2 className="display mt-3 text-surface">
+            <h2 className="display mt-3 text-ink">
               Visit the shop
             </h2>
-            <ul className="mt-8 max-w-sm divide-y divide-white/10">
+            <ul className="mt-8 max-w-sm divide-y divide-ink/10">
               {displayHours.map((row) => (
                 <li key={row.day} className="flex justify-between gap-6 py-2.5 text-sm">
                   <span>{row.day}</span>
-                  <span className="tabular-nums text-surface/60">{row.hours}</span>
+                  <span className="tabular-nums text-ink/60">{row.hours}</span>
                 </li>
               ))}
             </ul>
+            <div className="mt-10 max-w-sm">
+              <NearbyAreas />
+            </div>
           </div>
           <div className="flex flex-col">
             <p className="text-lg leading-8">
@@ -302,11 +302,11 @@ export function ClubHome() {
               href={business.directionsUrl}
               target="_blank"
               rel="noreferrer"
-              className="kicker mt-4 text-[12px] text-surface"
+              className="kicker mt-4 text-[12px] text-ink"
             >
               Get directions →
             </a>
-            <div className="mt-8 min-h-[280px] flex-1 overflow-hidden rounded-[16px] border border-white/10">
+            <div className="mt-8 min-h-[280px] flex-1 overflow-hidden rounded-[16px] border border-ink/10">
               <iframe
                 title="Map to Barber Omer, 40 Common Lane, Kenilworth"
                 src={business.mapEmbedUrl}

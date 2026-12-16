@@ -15,24 +15,24 @@ export function Reviews({
     <section
       id="reviews"
       className={cn(
-        "bg-[#1c1c1c] text-surface",
+        "bg-cream text-ink",
         pageStart ? `${pageStartPad} ${sectionPadBottom}` : sectionPadY,
       )}
     >
       <div className="mx-auto max-w-[1180px] px-6">
         <div className="flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:items-end sm:text-left">
           <div className="flex w-full flex-col items-center sm:items-start">
-            <p className="kicker text-[11.5px] text-surface/70">
+            <p className="kicker text-[11.5px] text-ink/70">
               Google
             </p>
-            <TitleTag className="display mt-3 max-w-xl text-surface">
+            <TitleTag className="display mt-3 max-w-xl text-ink">
               {heading}
             </TitleTag>
-            <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-surface/70 sm:justify-start">
+            <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-ink/70 sm:justify-start">
               <span className="tracking-[0.14em] text-[#e4c15a]" aria-hidden>
                 ★★★★★
               </span>
-              <span className="font-semibold text-surface">{business.rating}</span>
+              <span className="font-semibold text-ink">{business.rating}</span>
               <span>from {business.googleReviewCount} Google reviews</span>
             </p>
           </div>
@@ -58,16 +58,16 @@ export function Reviews({
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {reviews.map((review) => (
-            <figure key={review.name} className="rounded-[16px] border border-white/10 bg-[#111111] p-6 sm:p-7">
+            <figure key={review.name} className="rounded-[16px] border border-ink/10 bg-surface p-6 sm:p-7">
               <p className="tracking-[0.16em] text-[#e4c15a]" aria-label={`${review.stars} stars`}>
                 {"★".repeat(review.stars)}
               </p>
-              <blockquote className="mt-4 font-[family-name:var(--font-cormorant)] text-[22px] font-semibold leading-8 text-surface">
+              <blockquote className="mt-4 font-[family-name:var(--font-cormorant)] text-[22px] font-semibold leading-8 text-ink">
                 “{review.text}”
               </blockquote>
-              <figcaption className="kicker mt-6 text-[12px] text-surface/55">
+              <figcaption className="kicker mt-6 text-[12px] text-ink/55">
                 {review.name}
-                <span className="text-surface/30"> · </span>
+                <span className="text-ink/30"> · </span>
                 Google review
               </figcaption>
             </figure>

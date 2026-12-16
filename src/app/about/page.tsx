@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata({
   path: "/about",
   title: "About the Kenilworth barber",
   description:
-    "Barber Omer has looked after Kenilworth since 2015 — Turkish barbering, precise cuts, friendly service and fair prices on Common Lane.",
+    "Omer has cut hair in Kenilworth since 2015. Turkish barbering on Common Lane, with clients from Leamington Spa, Warwick and Coventry.",
 });
 
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([

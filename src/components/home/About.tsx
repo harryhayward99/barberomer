@@ -25,19 +25,19 @@ export function About({ pageStart = false }: { pageStart?: boolean }) {
     <section
       id="about"
       className={cn(
-        "bg-[#1c1c1c] text-surface",
+        "bg-cream text-ink",
         pageStart ? `${pageStartPad} ${sectionPadBottom}` : sectionPadY,
       )}
     >
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
         <div className="order-1 lg:col-start-2">
-          <p className="kicker text-[11.5px] text-surface/70">
+          <p className="kicker text-[11.5px] text-ink/70">
             Since {business.established}
           </p>
-          <TitleTag className="display mt-3 text-surface">
+          <TitleTag className="display mt-3 text-ink">
             Your barber on Common Lane.
           </TitleTag>
-          <div className="mt-6 max-w-lg space-y-4 text-base leading-7 text-surface/75 sm:text-lg sm:leading-8">
+          <div className="mt-6 max-w-lg space-y-4 text-base leading-7 text-ink/75 sm:text-lg sm:leading-8">
             <p>
               Omer has cut hair in Kenilworth since {business.established}. The
               work is traditional Turkish barbering: a precise cut, a clean
@@ -46,6 +46,10 @@ export function About({ pageStart = false }: { pageStart?: boolean }) {
             <p>
               People come back because he listens, takes the time, and keeps
               the price fair. Drinks are there if you are waiting.
+            </p>
+            <p>
+              The chair is in Kenilworth. Clients also come across from
+              Leamington Spa, Warwick, Coventry and the villages around CV8.
             </p>
           </div>
         </div>
@@ -63,8 +67,8 @@ export function About({ pageStart = false }: { pageStart?: boolean }) {
           <ul className="space-y-5">
             {points.map((point) => (
               <li key={point.title}>
-                <p className="header-wordmark text-[22px] text-surface">{point.title}</p>
-                <p className="mt-2 text-sm leading-6 text-surface/70">{point.text}</p>
+                <p className="header-wordmark text-[22px] text-ink">{point.title}</p>
+                <p className="mt-2 text-sm leading-6 text-ink/70">{point.text}</p>
               </li>
             ))}
           </ul>
