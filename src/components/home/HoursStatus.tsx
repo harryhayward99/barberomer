@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { getOpenStatus } from "@/lib/booking/time";
 import { displayHours } from "@/lib/config/hours";
-import { cn, eyebrowClass, sectionPadY } from "@/lib/utils";
+import { cn, sectionPadY } from "@/lib/utils";
 
 function statusLine(status: { isOpen: boolean; label: string }) {
   if (status.isOpen) {
@@ -27,7 +27,7 @@ function StatusLight({ open }: { open: boolean }) {
           <span className="relative h-2.5 w-2.5 bg-[#3DDC78]" />
         </>
       ) : (
-        <span className="h-2.5 w-2.5 bg-ink/80 shadow-[inset_0_0_0_1px_rgba(248,243,234,0.35)]" />
+        <span className="h-2.5 w-2.5 bg-surface/35" />
       )}
     </span>
   );
@@ -63,24 +63,24 @@ export function HoursStatus() {
     <section
       id="hours"
       className={cn(
-        "mx-auto max-w-7xl scroll-mt-28 px-5 sm:px-8",
+        "scroll-mt-28 bg-[#1c1c1c] text-surface",
         sectionPadY,
       )}
     >
-      <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+      <div className="mx-auto grid max-w-7xl items-start gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
-          <p className={eyebrowClass}>Hours</p>
-          <h2 className="section-title mt-4">Open 7 days.</h2>
+          <p className="kicker text-[11.5px] text-surface/70">Hours</p>
+          <h2 className="display mt-4 text-surface">Open 7 days.</h2>
         </div>
-        <ul className="border-t border-ink/10 lg:col-span-7">
+        <ul className="border-t border-white/10 lg:col-span-7">
           {displayHours.map((row) => {
             const isToday = row.day === today;
             return (
               <li
                 key={row.day}
                 className={cn(
-                  "flex items-center justify-between gap-4 border-b border-ink/10 py-4 text-lg",
-                  isToday ? "text-ink" : "text-muted",
+                  "flex items-center justify-between gap-4 border-b border-white/10 py-4 text-lg",
+                  isToday ? "text-surface" : "text-surface/60",
                 )}
               >
                 <span className="flex items-center gap-3">
@@ -89,13 +89,13 @@ export function HoursStatus() {
                     <span
                       className={cn(
                         "block font-medium",
-                        isToday && "text-ink",
+                        isToday && "text-surface",
                       )}
                     >
                       {row.day}
                     </span>
                     {isToday ? (
-                      <span className="mt-0.5 block text-[11px] uppercase tracking-[0.16em] text-muted">
+                      <span className="kicker mt-0.5 block text-[11px] text-surface/55">
                         {line}
                       </span>
                     ) : null}

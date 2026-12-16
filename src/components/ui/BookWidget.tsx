@@ -1,33 +1,72 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { business, telHref } from "@/lib/config/business";
+import { cn } from "@/lib/utils";
 
 export function BookWidget() {
+  const pathname = usePathname();
+  const [overHero, setOverHero] = useState(pathname === "/");
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      setOverHero(false);
+      return;
+    }
+
+    const hero = document.querySelector(".hero-frame");
+    if (!hero) {
+      setOverHero(false);
+      return;
+    }
+
+    const update = () => {
+      const barTop = window.innerHeight - 61;
+      setOverHero(hero.getBoundingClientRect().bottom > barTop);
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, [pathname]);
+
   return (
     <>
-      {/* Mobile: sticky Book + Call bar — matches ink header */}
+      {/* Mobile: sticky Book + Call bar — clear over the hero, ink once it has scrolled away */}
       <div
         className="pointer-events-none fixed inset-x-0 bottom-0 z-50 sm:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <div
-          className="pointer-events-auto border-t bg-ink px-3 py-2.5"
-          style={{ borderColor: "rgba(248, 243, 234, 0.15)" }}
+          className={cn(
+            "pointer-events-auto border-t transition-colors duration-300",
+            overHero ? "bg-transparent px-[25px] pt-2.5 pb-[25px]" : "bg-[#1c1c1c] px-3 py-2.5",
+          )}
+          style={{
+            borderColor: overHero ? "transparent" : "rgba(224, 88, 88, 0.45)",
+          }}
         >
           <div className="mx-auto grid max-w-lg grid-cols-2 gap-2.5">
             <a
               href={business.bookingUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-10 items-center justify-center gap-2 bg-barber px-3 text-[11px] font-medium uppercase tracking-[0.16em] text-surface transition-colors hover:bg-barber-deep"
+              className="hero-btn inline-flex h-10 items-center justify-center gap-2 rounded-full bg-barber px-4 text-[13px] text-surface transition-colors hover:bg-barber-deep"
             >
-              <CalendarIcon />
-              Book
+              <CalendarIcon className="h-4 w-4 shrink-0" />
+              <span className="hero-btn-label">Book</span>
             </a>
             <a
               href={telHref()}
-              className="inline-flex min-h-10 items-center justify-center gap-2 bg-transparent px-3 text-[11px] font-medium uppercase tracking-[0.16em] text-surface shadow-[inset_0_0_0_1px_rgba(248,243,234,0.35)] transition-colors hover:bg-surface/10"
+              className="hero-btn inline-flex h-10 items-center justify-center gap-2 rounded-full bg-transparent px-4 text-[13px] text-surface shadow-[inset_0_0_0_1px_rgba(248,243,234,0.35)] transition-colors hover:bg-surface/10"
             >
-              <PhoneIcon />
-              Call
+              <PhoneIcon className="h-4 w-4 shrink-0" />
+              <span className="hero-btn-label">Call</span>
             </a>
           </div>
         </div>
@@ -52,6 +91,23 @@ export function BookWidget() {
   );
 }
 
+function PhoneIcon({ className = "h-3.5 w-3.5 shrink-0" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d="M8.2 3.8h2.1l1 2.8-1.7 1a12.4 12.4 0 0 0 5.8 5.8l1-1.7 2.8 1v2.1c0 .8-.6 1.5-1.4 1.6A15.4 15.4 0 0 1 4.6 6.6c.1-.8.8-1.4 1.6-1.4h2Z" />
+    </svg>
+  );
+}
+
 function CalendarIcon({ className = "h-4 w-4 shrink-0" }: { className?: string }) {
   return (
     <svg
@@ -73,23 +129,6 @@ function CalendarIcon({ className = "h-4 w-4 shrink-0" }: { className?: string }
       <path d="M16 14h.01" />
       <path d="M8 17.5h.01" />
       <path d="M12 17.5h.01" />
-    </svg>
-  );
-}
-
-function PhoneIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className="h-4 w-4 shrink-0"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="square"
-      strokeLinejoin="miter"
-      aria-hidden
-    >
-      <path d="M7.5 4.5h3l1.2 3.2-1.8 1.2a11 11 0 0 0 5.2 5.2l1.2-1.8 3.2 1.2v3a1.5 1.5 0 0 1-1.5 1.5A14.5 14.5 0 0 1 4.5 6a1.5 1.5 0 0 1 1.5-1.5Z" />
     </svg>
   );
 }

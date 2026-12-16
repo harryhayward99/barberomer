@@ -66,7 +66,7 @@ export function ManageBooking({ token }: { token: string }) {
   return (
     <div className="mx-auto max-w-2xl">
       <p className="text-xs uppercase tracking-[0.22em] text-barber">Your booking</p>
-      <h1 className="mt-3 text-4xl leading-none sm:text-6xl">
+      <h1 className="mt-3 font-heading text-[40px] font-medium leading-[1.05] tracking-tight lg:text-[50px]">
         {booking.status === "cancelled" ? "Booking cancelled" : booking.serviceName}
       </h1>
       <p className="mt-5 text-lg text-muted">

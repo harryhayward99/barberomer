@@ -13,8 +13,10 @@ export default async function ManageBookingPage({
 }) {
   const { token } = await params;
   return (
-    <section className="mx-auto max-w-7xl px-5 pt-8 pb-16 sm:px-8 sm:pt-10 sm:pb-20 lg:pt-12 lg:pb-24">
-      <ManageBooking token={token} />
+    <section className="bg-[#1c1c1c] px-5 py-10 sm:px-8 sm:py-14">
+      <div className="mx-auto max-w-3xl rounded-[16px] bg-[#f6f3ee] px-5 py-8 text-ink sm:px-10 sm:py-12">
+        <ManageBooking token={token} />
+      </div>
     </section>
   );
 }

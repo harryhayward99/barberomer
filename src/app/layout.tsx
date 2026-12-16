@@ -5,6 +5,7 @@ import {
   rootMetadataExtras,
 } from "@/lib/config/seo";
 import type { Metadata, Viewport } from "next";
+import { Cormorant_Garamond, Fraunces, Oswald, Poppins } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { BookWidget } from "@/components/ui/BookWidget";
@@ -53,13 +54,42 @@ export const metadata: Metadata = {
 const salonJsonLd = buildLocalBusinessJsonLd();
 const websiteJsonLd = buildWebsiteJsonLd();
 
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["600"],
+  variable: "--font-cormorant",
+  display: "swap",
+});
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["500"],
+  variable: "--font-poppins",
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-fraunces",
+  display: "swap",
+});
+
+const oswald = Oswald({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  variable: "--font-oswald",
+  display: "swap",
+});
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-GB">
+    <html lang="en-GB" className={`${fraunces.variable} ${oswald.variable} ${cormorant.variable} ${poppins.variable}`}>
       <body className="min-h-screen bg-cream pb-[calc(4rem+env(safe-area-inset-bottom))] text-ink antialiased sm:pb-0">
         <script
           type="application/ld+json"

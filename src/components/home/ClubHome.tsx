@@ -50,7 +50,7 @@ function StatIcon({
   if (iconSrc) {
     return (
       <span
-        className="block bg-barber"
+        className="block bg-[#e05858]"
         style={{
           width: size,
           height: size,
@@ -73,7 +73,7 @@ function StatIcon({
 
   return (
     <Icon
-      className="text-barber"
+      className="text-[#e05858]"
       width={size}
       height={size}
       strokeWidth={1.5}
@@ -85,57 +85,71 @@ function StatIcon({
 export function ClubHome() {
   return (
     <>
-      <section className="relative h-[100svh] overflow-hidden">
+      <div className="bg-[#1c1c1c]">
+      <section className="hero-frame relative h-[100svh] overflow-visible bg-[#1c1c1c] sm:overflow-hidden">
+        <div className="absolute inset-[10px] overflow-hidden rounded-[16px] shadow-[0_2px_8px_rgba(0,0,0,0.35)] sm:inset-0 sm:rounded-none sm:shadow-none">
         <Image
           src="/images/hero-mobile.png"
           alt="A close fade being finished with scissors and a comb"
           fill
           priority
           sizes="100vw"
-          className="object-cover object-[center_30%] sm:hidden"
+          className="object-cover object-[center_30%] brightness-[0.9] saturate-[0.7] sepia-[0.18] sm:hidden"
         />
         <Image
           src="/images/hero-desktop.jpg"
           alt="Hot towel finish and skin fade in the Kenilworth chair"
           fill
           sizes="100vw"
-          className="hidden object-cover object-right sm:block"
+          className="hidden object-cover object-right brightness-[0.72] saturate-[0.4] sm:block"
         />
         <div
-          className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-ink/75 via-ink/30 to-transparent sm:block"
+          className="pointer-events-none absolute inset-0 bg-black/10 sm:bg-transparent"
           aria-hidden
         />
         <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-ink from-[8%] via-ink/55 via-[42%] to-transparent"
+          className="pointer-events-none absolute inset-0 sm:hidden"
+          style={{
+            background:
+              "radial-gradient(ellipse 92% 70% at 42% 30%, transparent 0%, transparent 70%, rgba(0,0,0,0.08) 86%, rgba(0,0,0,0.26) 100%)",
+          }}
           aria-hidden
         />
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-[32%] bg-gradient-to-b from-ink via-ink/75 to-transparent"
+          className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-black/80 via-transparent via-[38%] to-transparent sm:block"
           aria-hidden
         />
-        <div className="relative mx-auto flex h-full max-w-7xl flex-col justify-end px-5 pb-24 pt-[calc(5.5rem+env(safe-area-inset-top))] sm:justify-center sm:px-8 sm:pb-8 sm:pt-[calc(6.5rem+env(safe-area-inset-top))]">
-          <p className="text-[12.5px] font-medium uppercase leading-none tracking-[0.22em] text-surface/75 sm:text-[13.5px]">
-            Kenilworth
-            <span
-              className="hero-sep mx-[0.45em] inline-block rounded-full bg-barber"
-              aria-hidden
-            />
+        <div
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-black from-[12%] via-black/70 via-[46%] to-transparent sm:h-[40%] sm:from-black/70 sm:via-black/20"
+          aria-hidden
+        />
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-[24%] bg-gradient-to-b from-black via-black/55 to-transparent sm:h-[20%] sm:from-black/75 sm:via-black/25"
+          aria-hidden
+        />
+        <div
+          className="pointer-events-none absolute inset-0 shadow-[inset_0_0_10px_rgba(0,0,0,0.22)] sm:shadow-none"
+          aria-hidden
+        />
+        </div>
+        <div className="absolute inset-[20px] flex flex-col justify-end pb-[calc(66px+env(safe-area-inset-bottom))] text-center sm:relative sm:inset-auto sm:mx-auto sm:h-full sm:max-w-7xl sm:justify-center sm:px-8 sm:pb-8 sm:pt-[calc(6.5rem+env(safe-area-inset-top))] sm:text-left">
+          <p className="hero-place text-[11.5px] leading-none text-surface/75 sm:text-[13.5px]">
             Warwickshire
             <span
-              className="hero-sep mx-[0.45em] inline-block rounded-full bg-barber"
+              className="hero-sep mx-[0.45em] inline-block rounded-full bg-[#e05858]"
               aria-hidden
             />
             Since {business.established}
           </p>
-          <h1 className="mt-3 font-heading text-[clamp(2.35rem,5.4vw,4.25rem)] font-medium leading-[0.95] tracking-[-0.03em] text-surface sm:mt-4">
-            <span className="block">Modern Turkish</span>
-            <span className="mt-1 block">Barbering</span>
+          <h1 className="mt-3 font-heading text-[40px] font-medium leading-[1.05] tracking-tight text-surface sm:mt-4 lg:text-[50px]">
+            <span className="block">Turkish Barber</span>
+            <span className="block text-[#e05858]">Kenilworth</span>
           </h1>
           <p className="mt-4 max-w-md text-base leading-7 text-surface/80 sm:mt-5 sm:text-lg sm:leading-8">
             Experience the art of Turkish barbering. Precision haircuts, skin
             fades and traditional grooming in Kenilworth.
           </p>
-          <p className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-surface/80 sm:mt-5">
+          <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-surface/80 sm:mt-5 sm:justify-start">
             <span className="tracking-[0.14em] text-[#e4c15a]" aria-hidden>
               ★★★★★
             </span>
@@ -147,26 +161,27 @@ export function ClubHome() {
               href={business.bookingUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-14 items-center justify-center bg-barber px-8 text-[13px] font-semibold uppercase tracking-[0.18em] text-surface transition-colors hover:bg-barber-deep"
+              className="hero-btn inline-flex min-h-12 items-center justify-center rounded-full bg-barber px-7 text-[12px] text-surface transition-colors duration-300 hover:bg-barber-deep"
             >
-              Book online
+              <span className="hero-btn-label">Book online</span>
             </a>
             <a
               href="#services"
-              className="hero-outline inline-flex min-h-14 items-center justify-center px-8 text-[13px] font-semibold uppercase tracking-[0.18em] text-surface transition-colors hover:bg-surface/10"
+              className="hero-btn inline-flex min-h-12 items-center justify-center rounded-full px-7 text-[12px] text-surface shadow-[inset_0_0_0_1px_rgba(248,243,234,0.35)] transition-colors duration-300 hover:bg-surface/10"
             >
-              View the menu
+              <span className="hero-btn-label">View the menu</span>
             </a>
           </div>
         </div>
       </section>
+      </div>
 
       <section className="stats-strip text-surface" aria-label="At a glance">
         <ul className="stats-strip-grid mx-auto max-w-7xl">
           {stats.map(({ label, Icon, iconSrc, size }) => (
             <li key={label} className="stats-strip-item">
               <StatIcon Icon={Icon} iconSrc={iconSrc} size={size} />
-              <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-surface/80">
+              <p className="kicker mt-3 text-[11px] text-surface/75">
                 {label}
               </p>
             </li>
@@ -174,21 +189,23 @@ export function ClubHome() {
         </ul>
       </section>
 
-      <section id="craft" className="bg-ink text-surface">
+      <section id="craft" className="bg-[#1c1c1c] text-surface">
         <div className="craft-split mx-auto max-w-[1180px] px-6 py-[72px] lg:py-[104px]">
-          <div className="craft-media">
-            <CraftCarousel />
-          </div>
-          <div className="craft-copy">
-            <p className="text-[11.5px] font-semibold uppercase tracking-[0.34em] text-barber">
+          <div className="craft-copy craft-intro">
+            <p className="kicker text-[11.5px] text-surface/70">
               The craft
             </p>
-            <h2 className="mt-4 font-heading text-[40px] font-medium leading-[1.05] tracking-tight lg:text-[50px]">
+            <h2 className="display mt-4 text-surface">
               A proper cut,
               <br />
               not a rush.
             </h2>
             <span className="craft-rule" aria-hidden />
+          </div>
+          <div className="craft-media">
+            <CraftCarousel />
+          </div>
+          <div className="craft-copy craft-rest">
             <p className="craft-lead">
               “Brought from overseas right to Kenilworth. You sit back, we handle
               every detail, and you leave looking sharp and feeling brand new.”
@@ -208,9 +225,9 @@ export function ClubHome() {
               href={business.bookingUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex min-h-12 items-center justify-center bg-barber px-7 text-[12.5px] font-semibold uppercase tracking-[0.18em] text-surface transition-colors hover:bg-barber-deep"
+              className="hero-btn inline-flex min-h-12 items-center justify-center rounded-full bg-barber px-7 text-[12px] text-surface transition-colors duration-300 hover:bg-barber-deep"
             >
-              Book the Gold Package
+              <span className="hero-btn-label">Book the Gold Package</span>
             </a>
           </div>
         </div>
@@ -223,7 +240,7 @@ export function ClubHome() {
 
       <Reviews heading="Rated 4.9 in Kenilworth" />
 
-      <section className="bg-cream">
+      <section className="bg-[#1c1c1c]">
         <div className="mx-auto max-w-[1180px] px-6 pb-[72px] lg:pb-[104px]">
           <Link href="/about" className="barber-card">
             <span className="barber-card-top">
@@ -248,26 +265,26 @@ export function ClubHome() {
                 fades, beard work and a hot-towel finish — with the time taken
                 to get it right.
               </p>
-              <span className="btn">About Omer →</span>
+              <span className="btn"><span className="hero-btn-label">About Omer</span></span>
             </span>
           </Link>
         </div>
       </section>
 
-      <section className="border-t border-ink/10 bg-surface">
+      <section className="border-t border-[#e05858]/30 bg-[#1c1c1c] text-surface">
         <div className="mx-auto grid max-w-[1180px] gap-12 px-6 py-[72px] lg:grid-cols-2 lg:gap-16 lg:py-[104px]">
           <div>
-            <p className="text-[11.5px] font-semibold uppercase tracking-[0.34em] text-barber">
+            <p className="kicker text-[11.5px] text-surface/70">
               Kenilworth
             </p>
-            <h2 className="mt-3 font-heading text-[40px] font-medium leading-[1.05] tracking-tight lg:text-[50px]">
+            <h2 className="display mt-3 text-surface">
               Visit the shop
             </h2>
-            <ul className="mt-8 max-w-sm divide-y divide-ink/10">
+            <ul className="mt-8 max-w-sm divide-y divide-white/10">
               {displayHours.map((row) => (
                 <li key={row.day} className="flex justify-between gap-6 py-2.5 text-sm">
                   <span>{row.day}</span>
-                  <span className="tabular-nums text-muted">{row.hours}</span>
+                  <span className="tabular-nums text-surface/60">{row.hours}</span>
                 </li>
               ))}
             </ul>
@@ -278,18 +295,18 @@ export function ClubHome() {
               <br />
               {business.address.city}, {business.address.postcode}
             </p>
-            <a href={telHref()} className="mt-4 text-lg text-barber hover:text-barber-deep">
+            <a href={telHref()} className="mt-4 text-lg text-[#e05858]">
               {business.phoneDisplay}
             </a>
             <a
               href={business.directionsUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-4 text-[12px] font-semibold uppercase tracking-[0.16em] text-ink"
+              className="kicker mt-4 text-[12px] text-surface"
             >
               Get directions →
             </a>
-            <div className="mt-8 min-h-[280px] flex-1 overflow-hidden border border-ink/10">
+            <div className="mt-8 min-h-[280px] flex-1 overflow-hidden rounded-[16px] border border-white/10">
               <iframe
                 title="Map to Barber Omer, 40 Common Lane, Kenilworth"
                 src={business.mapEmbedUrl}

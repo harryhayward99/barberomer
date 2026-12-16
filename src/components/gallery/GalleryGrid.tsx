@@ -21,14 +21,14 @@ export function GalleryGrid() {
               setIndex(i);
               setOpen(true);
             }}
-            className="surface-fade relative aspect-square cursor-zoom-in overflow-hidden border border-ink/10 bg-ink/5 text-left"
+            className="group relative aspect-square cursor-zoom-in overflow-hidden rounded-[16px] bg-ink/40 text-left"
           >
             <Image
               src={image.src}
               alt={image.alt}
               fill
               sizes="(max-width: 1024px) 50vw, 33vw"
-              className="object-cover"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
             />
           </button>
         ))}

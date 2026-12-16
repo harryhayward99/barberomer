@@ -31,7 +31,17 @@ function ServiceRow({ service }: { service: Service }) {
       <span className="m-lead" aria-hidden />
       <span className="m-meta">
         <span className="m-price">{menuPrice(service.pricePence)}</span>
-        <span className="m-go">Book →</span>
+        <span className="m-go" aria-hidden>
+          <svg viewBox="0 0 16 16" fill="none">
+            <path
+              d="M6 3.5 10.5 8 6 12.5"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
       </span>
     </a>
   );

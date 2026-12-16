@@ -17,21 +17,16 @@ export function CraftCarousel() {
     setIndex((next + slides.length) % slides.length);
   };
 
-  const slide = slides[index];
+  const visible = [
+    (index - 1 + slides.length) % slides.length,
+    index,
+    (index + 1) % slides.length,
+  ];
 
   return (
-    <div className="mx-auto w-full max-w-[340px] lg:max-w-none">
-      <button
-        type="button"
-        aria-label={`View ${slide.alt} full screen`}
-        className="relative aspect-[4/5] w-full cursor-zoom-in overflow-hidden"
-        onClick={() => {
-          if (swiped.current) {
-            swiped.current = false;
-            return;
-          }
-          setOpen(true);
-        }}
+    <div>
+      <div
+        className="craft-peek"
         onTouchStart={(event) => setTouchX(event.changedTouches[0]?.clientX ?? null)}
         onTouchEnd={(event) => {
           if (touchX == null) return;
@@ -44,50 +39,60 @@ export function CraftCarousel() {
           setTouchX(null);
         }}
       >
-        <Image
-          key={slide.src}
-          src={slide.src}
-          alt={slide.alt}
-          fill
-          sizes="(min-width: 1024px) 420px, 340px"
-          className="object-cover"
-        />
-        <span
-          className="pointer-events-none absolute inset-2.5 border border-barber"
-          style={{ borderColor: "#7d2c2c" }}
-          aria-hidden
-        />
-      </button>
-      <div className="mt-4 flex items-center justify-between gap-3">
-        <button
-          type="button"
-          aria-label="Previous photo"
-          onClick={() => go(index - 1)}
-          className="inline-flex h-10 w-10 items-center justify-center border border-surface/35 text-lg text-surface"
-        >
-          ‹
-        </button>
-        <div className="flex gap-1.5" role="tablist" aria-label="Cut photos">
-          {slides.map((image, i) => (
-            <button
-              key={image.src}
-              type="button"
-              role="tab"
-              aria-selected={i === index}
-              aria-label={`Photo ${i + 1} of ${slides.length}`}
-              onClick={() => go(i)}
-              className={`h-1.5 w-5 ${i === index ? "bg-barber" : "bg-surface/30"}`}
-            />
-          ))}
+        <div className="craft-peek-row">
+          {visible.map((slideIndex, place) => {
+            const image = slides[slideIndex];
+            const isCurrent = place === 1;
+            return (
+              <button
+                key={`${place}-${image.src}`}
+                type="button"
+                aria-label={
+                  isCurrent
+                    ? `View ${image.alt} full screen`
+                    : place === 0
+                      ? `Previous photo, ${image.alt}`
+                      : `Next photo, ${image.alt}`
+                }
+                className="craft-peek-slide cursor-pointer"
+                onClick={() => {
+                  if (swiped.current) {
+                    swiped.current = false;
+                    return;
+                  }
+                  if (isCurrent) {
+                    setOpen(true);
+                    return;
+                  }
+                  go(slideIndex);
+                }}
+              >
+                <Image
+                  src={image.src}
+                  alt={isCurrent ? image.alt : ""}
+                  fill
+                  sizes="(min-width: 861px) 42vw, 45vw"
+                  className="object-cover"
+                />
+              </button>
+            );
+          })}
         </div>
-        <button
-          type="button"
-          aria-label="Next photo"
-          onClick={() => go(index + 1)}
-          className="inline-flex h-10 w-10 items-center justify-center border border-surface/35 text-lg text-surface"
-        >
-          ›
-        </button>
+      </div>
+      <div className="mt-5 flex items-center justify-center gap-2" role="tablist" aria-label="Cut photos">
+        {slides.map((image, i) => (
+          <button
+            key={image.src}
+            type="button"
+            role="tab"
+            aria-selected={i === index}
+            aria-label={`Photo ${i + 1} of ${slides.length}`}
+            onClick={() => go(i)}
+            className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${
+              i === index ? "w-5 bg-[#e05858]" : "w-1.5 bg-surface/35"
+            }`}
+          />
+        ))}
       </div>
       {open ? (
         <ImageLightbox

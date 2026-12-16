@@ -6,34 +6,33 @@ export function ContactBoard() {
   return (
     <section
       id="contact"
-      className={cn("bg-[#efe7d8] text-[#20190f]", pageStartPad, sectionPadBottom)}
+      className={cn("bg-[#1c1c1c] text-surface", pageStartPad, sectionPadBottom)}
     >
       <div className="mx-auto max-w-[1180px] px-6">
         <div className="mx-auto max-w-[620px] text-center">
-          <p className="text-[11.5px] font-semibold uppercase tracking-[0.34em] text-barber">
+          <p className="kicker text-[11.5px] text-surface/70">
             Kenilworth
           </p>
-          <h1 className="mt-3 font-heading text-[40px] font-medium leading-[1.05] tracking-tight lg:text-[50px]">
+          <h1 className="display mt-3 text-surface">
             Visit the shop
           </h1>
-          <p className="mt-4 text-[15.5px] leading-7 text-[#6b5d45]">
+          <p className="mt-4 text-[15.5px] leading-7 text-surface/70">
             Bookings accepted 24 hours a day, 7 days a week. Call Omer, book online,
             or walk in when you can.
           </p>
         </div>
 
         <div
-          className="mt-12 grid overflow-hidden border bg-[#e5dbc8] sm:grid-cols-[1.1fr_1fr]"
-          style={{ borderColor: "rgba(32, 25, 15, 0.16)" }}
+          className="mt-12 grid overflow-hidden rounded-[16px] border border-white/10 bg-[#141414] sm:grid-cols-[1.1fr_1fr]"
         >
-          <div className="border-b px-6 py-8 sm:border-b-0 sm:border-r sm:px-9 sm:py-10" style={{ borderColor: "rgba(32, 25, 15, 0.16)" }}>
-            <p className="text-[11.5px] font-semibold uppercase tracking-[0.34em] text-barber">
+          <div className="border-b border-white/10 px-6 py-8 sm:border-b-0 sm:border-r sm:px-9 sm:py-10">
+            <p className="kicker text-[11.5px] text-[#e05858]">
               Address
             </p>
-            <p className="mt-4 font-heading text-[28px] font-semibold leading-none">
+            <p className="header-wordmark mt-4 text-[28px] text-surface">
               {business.name}
             </p>
-            <p className="mt-4 text-[15.5px] leading-7 text-[#6b5d45]">
+            <p className="mt-4 text-[15.5px] leading-7 text-surface/70">
               {business.address.line1}
               <br />
               {business.address.city}
@@ -42,7 +41,7 @@ export function ContactBoard() {
             </p>
             <a
               href={telHref()}
-              className="mt-5 inline-block font-price text-[30px] leading-none text-[#20190f]"
+              className="mt-5 inline-block font-price text-[30px] leading-none text-surface"
             >
               {business.phoneDisplay}
             </a>
@@ -51,48 +50,45 @@ export function ContactBoard() {
                 href={business.bookingUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-12 items-center justify-center bg-barber px-7 text-[12.5px] font-semibold uppercase tracking-[0.18em] text-surface transition-colors hover:bg-barber-deep"
+                className="hero-btn inline-flex min-h-12 items-center justify-center rounded-full bg-barber px-7 text-[12px] text-surface transition-colors duration-300 hover:bg-barber-deep"
               >
-                Book online
+                <span className="hero-btn-label">Book online</span>
               </a>
               <a
                 href={business.directionsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-12 items-center justify-center border px-7 text-[12.5px] font-semibold uppercase tracking-[0.18em] text-[#20190f] transition-colors hover:border-barber hover:text-barber"
-                style={{ borderColor: "rgba(32, 25, 15, 0.3)" }}
+                className="hero-btn inline-flex min-h-12 items-center justify-center rounded-full px-7 text-[12px] text-surface shadow-[inset_0_0_0_1px_rgba(248,243,234,0.35)] transition-colors duration-300 hover:bg-surface/10 hover:text-[#e05858]"
               >
-                Get directions →
+                <span className="hero-btn-label">Directions</span>
               </a>
             </div>
           </div>
 
           <div className="px-6 py-8 sm:px-9 sm:py-10">
-            <p className="text-[11.5px] font-semibold uppercase tracking-[0.34em] text-barber">
+            <p className="kicker text-[11.5px] text-[#e05858]">
               Opening hours
             </p>
             <ul className="mt-5 space-y-0">
               {displayHours.map((row) => (
                 <li
                   key={row.day}
-                  className="flex justify-between gap-6 border-b py-2.5 text-sm"
-                  style={{ borderBottomColor: "rgba(32, 25, 15, 0.12)" }}
+                  className="flex justify-between gap-6 border-b border-white/10 py-2.5 text-sm"
                 >
                   <span>{row.day}</span>
-                  <span className="tabular-nums text-[#6b5d45]">{row.hours}</span>
+                  <span className="tabular-nums text-surface/60">{row.hours}</span>
                 </li>
               ))}
             </ul>
           </div>
         </div>
 
-        <p className="mt-6 text-center text-[13px] leading-6 text-[#6b5d45]">
+        <p className="mt-6 text-center text-[13px] leading-6 text-surface/60">
           {business.amenities.join(" · ")}
         </p>
 
         <div
-          className="mt-10 overflow-hidden border"
-          style={{ borderColor: "rgba(32, 25, 15, 0.16)" }}
+          className="mt-10 overflow-hidden rounded-[16px] border border-white/10"
         >
           <iframe
             title="Map to Barber Omer, 40 Common Lane, Kenilworth"

@@ -20,7 +20,7 @@ function BookInner({
   searchParams: { service?: string; cancelled?: string };
 }) {
   return (
-    <section className="mx-auto max-w-7xl px-5 sm:px-8 pt-8 sm:pt-10 lg:pt-12 pb-16 sm:pb-20 lg:pb-24">
+    <section className="bg-[#1c1c1c] px-5 py-10 sm:px-8 sm:py-14">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
@@ -31,7 +31,9 @@ function BookInner({
           whenever you are ready.
         </p>
       )}
-      <BookingWizard initialServiceId={searchParams.service} />
+      <div className="mx-auto max-w-3xl rounded-[16px] bg-[#f6f3ee] px-5 py-8 text-ink sm:px-10 sm:py-12">
+        <BookingWizard initialServiceId={searchParams.service} />
+      </div>
     </section>
   );
 }

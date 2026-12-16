@@ -5,18 +5,18 @@ export const galleryImages = [
     width: 4,
   },
   {
-    src: "/images/cuts/cut-pompadour-beard.png",
-    alt: "Skin fade with a sharp beard line and slicked-back finish",
-    width: 4,
-  },
-  {
-    src: "/images/cuts/cut-skin-fade-tattoos.png",
-    alt: "High skin fade seen from the back, clean blend to the skin",
+    src: "/images/cuts/cut-textured-fade.png",
+    alt: "Short textured cut with a clean skin fade and sharp hairline",
     width: 3,
   },
   {
     src: "/images/cuts/cut-textured-crop.png",
     alt: "Textured crop with a precise low taper fade",
+    width: 3,
+  },
+  {
+    src: "/images/cuts/cut-skin-fade-tattoos.png",
+    alt: "High skin fade seen from the back, clean blend to the skin",
     width: 3,
   },
   {
@@ -30,9 +30,9 @@ export const galleryImages = [
     width: 3,
   },
   {
-    src: "/images/cuts/cut-textured-fade.png",
-    alt: "Short textured cut with a clean skin fade and sharp hairline",
-    width: 3,
+    src: "/images/cuts/cut-pompadour-beard.png",
+    alt: "Skin fade with a sharp beard line and slicked-back finish",
+    width: 4,
   },
   {
     src: "/images/cuts/cut-black-mask-fade.png",

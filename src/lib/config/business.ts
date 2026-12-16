@@ -16,6 +16,8 @@ export const business = {
   googleMapsQuery: "Barber Omer, 40 Common Lane, Kenilworth CV8 2EQ",
   googleReviewsUrl:
     "https://www.google.com/maps/search/?api=1&query=Barber%20Omer%2040%20Common%20Lane%20Kenilworth%20CV8%202EQ",
+  googleWriteReviewUrl:
+    "https://search.google.com/local/writereview?placeid=ChIJhznHA6vKcEgRE5aF_NdggCU",
   directionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=40%20Common%20Lane%2C%20Kenilworth%20CV8%202EQ",
   mapEmbedUrl:
