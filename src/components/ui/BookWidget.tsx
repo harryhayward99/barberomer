@@ -39,7 +39,7 @@ export function BookWidget() {
     <>
       {/* Mobile: sticky Book + Call bar — clear over the hero, ink once it has scrolled away */}
       <div
-        className="pointer-events-none fixed inset-x-0 bottom-0 z-50 sm:hidden"
+        className="book-chrome pointer-events-none fixed inset-x-0 bottom-0 z-50 sm:hidden"
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <div
@@ -78,7 +78,7 @@ export function BookWidget() {
       </div>
 
       {/* Desktop: floating book button */}
-      <div className="pointer-events-none fixed bottom-5 right-5 z-30 hidden sm:bottom-8 sm:right-8 sm:block">
+      <div className="book-chrome pointer-events-none fixed bottom-5 right-5 z-30 hidden sm:bottom-8 sm:right-8 sm:block">
         <div className="relative">
           <span className="book-widget-glow" aria-hidden />
           <a

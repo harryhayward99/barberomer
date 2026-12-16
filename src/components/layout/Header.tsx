@@ -27,6 +27,22 @@ export function Header() {
   }, [pathname]);
 
   useEffect(() => {
+    const root = document.documentElement;
+    root.classList.remove("chrome-buttons", "chrome-header");
+    if (!isHome || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      root.classList.add("chrome-buttons", "chrome-header");
+      return () => root.classList.remove("chrome-buttons", "chrome-header");
+    }
+    const buttons = window.setTimeout(() => root.classList.add("chrome-buttons"), 40);
+    const header = window.setTimeout(() => root.classList.add("chrome-header"), 1120);
+    return () => {
+      window.clearTimeout(buttons);
+      window.clearTimeout(header);
+      root.classList.remove("chrome-buttons", "chrome-header");
+    };
+  }, [isHome]);
+
+  useEffect(() => {
     if (!isHome) {
       setScrolled(true);
       return;

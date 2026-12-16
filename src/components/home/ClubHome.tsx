@@ -4,6 +4,7 @@ import type { LucideIcon } from "lucide-react";
 import { CalendarDays, Scissors } from "lucide-react";
 import { CraftCarousel } from "@/components/home/CraftCarousel";
 import { NearbyAreas } from "@/components/home/NearbyAreas";
+import { Rise } from "@/components/ui/Rise";
 import { ServicesList } from "@/components/home/ServicesList";
 import { Reviews } from "@/components/home/Reviews";
 import { business, telHref } from "@/lib/config/business";
@@ -85,10 +86,13 @@ function StatIcon({
 
 export function ClubHome() {
   return (
-    <>
+    <div className="home-landing">
       <div className="bg-cream">
       <section className="hero-frame relative h-[100svh] overflow-visible bg-cream sm:overflow-hidden">
-        <div className="absolute inset-[10px] overflow-hidden rounded-[16px] shadow-[0_2px_8px_rgba(0,0,0,0.35)] sm:inset-0 sm:rounded-none sm:shadow-none">
+        <Rise
+          unveil
+          className="absolute inset-[10px] overflow-hidden rounded-[16px] shadow-[0_2px_8px_rgba(0,0,0,0.35)] sm:inset-0 sm:rounded-none sm:shadow-none"
+        >
         <Image
           src="/images/hero-mobile.png"
           alt="A close fade being finished with scissors and a comb"
@@ -128,8 +132,9 @@ export function ClubHome() {
           className="pointer-events-none absolute inset-0 shadow-[inset_0_0_10px_rgba(0,0,0,0.22)] sm:shadow-none"
           aria-hidden
         />
-        </div>
+        </Rise>
         <div className="absolute inset-[20px] flex flex-col justify-end pb-[calc(84px+env(safe-area-inset-bottom))] text-center sm:relative sm:inset-auto sm:mx-auto sm:h-full sm:max-w-7xl sm:justify-center sm:px-8 sm:pb-8 sm:pt-[calc(6.5rem+env(safe-area-inset-top))] sm:text-left">
+          <Rise delay={940} duration={600}>
           <p className="hero-place whitespace-nowrap text-[11.5px] leading-none text-surface/75 sm:text-[13.5px]">
             Barber Omer
             <span
@@ -143,14 +148,22 @@ export function ClubHome() {
             />
             {business.established}
           </p>
+          </Rise>
           <h1 className="mt-3 font-heading text-[40px] font-medium leading-[1.05] tracking-tight text-surface sm:mt-4 lg:text-[50px]">
-            <span className="block">Turkish Barber</span>
-            <span className="block text-[#e05858]">Kenilworth</span>
+            <Rise as="span" delay={760} duration={600} className="block">
+              Turkish Barber
+            </Rise>
+            <Rise as="span" delay={580} duration={600} className="block text-[#e05858]">
+              Kenilworth
+            </Rise>
           </h1>
+          <Rise delay={400} duration={600}>
           <p className="mt-4 max-w-md text-base leading-7 text-surface/80 sm:mt-5 sm:text-lg sm:leading-8">
             Precision haircuts, skin fades and hot-towel grooming at 40 Common
             Lane, Kenilworth.
           </p>
+          </Rise>
+          <Rise delay={220} duration={600}>
           <p className="mt-4 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm text-surface/80 sm:mt-5 sm:justify-start">
             <span className="tracking-[0.14em] text-[#e4c15a]" aria-hidden>
               ★★★★★
@@ -158,6 +171,8 @@ export function ClubHome() {
             <span className="font-semibold text-surface">{business.rating}</span>
             <span>from 120+ Google reviews</span>
           </p>
+          </Rise>
+          <Rise delay={40} duration={600}>
           <div className="mt-4 hidden flex-col gap-3 sm:mt-5 sm:flex sm:flex-row">
             <a
               href={business.bookingUrl}
@@ -174,10 +189,12 @@ export function ClubHome() {
               <span className="hero-btn-label">View the menu</span>
             </a>
           </div>
+          </Rise>
         </div>
       </section>
       </div>
 
+      <Rise>
       <section className="stats-strip text-ink" aria-label="At a glance">
         <ul className="stats-strip-grid mx-auto max-w-7xl">
           {stats.map(({ label, Icon, iconSrc, size }) => (
@@ -190,10 +207,11 @@ export function ClubHome() {
           ))}
         </ul>
       </section>
+      </Rise>
 
       <section id="craft" className="bg-cream text-ink">
         <div className="craft-split mx-auto max-w-[1180px] px-6 py-[72px] lg:py-[104px]">
-          <div className="craft-copy craft-intro">
+          <Rise className="craft-copy craft-intro">
             <p className="kicker text-[11.5px] text-ink/70">
               The craft
             </p>
@@ -203,11 +221,11 @@ export function ClubHome() {
               not a rush.
             </h2>
             <span className="craft-rule" aria-hidden />
-          </div>
-          <div className="craft-media">
+          </Rise>
+          <Rise className="craft-media">
             <CraftCarousel />
-          </div>
-          <div className="craft-copy craft-rest">
+          </Rise>
+          <Rise className="craft-copy craft-rest">
             <p className="craft-lead">
               “Brought from overseas right to Kenilworth. You sit back, we handle
               every detail, and you leave looking sharp and feeling brand new.”
@@ -231,17 +249,22 @@ export function ClubHome() {
             >
               <span className="hero-btn-label">Book the Gold Package</span>
             </a>
-          </div>
+          </Rise>
         </div>
       </section>
 
+      <Rise>
       <ServicesList
         heading="Prices & Services"
         intro="Pick a service and book that time. The price on the menu is the price you pay."
       />
+      </Rise>
 
+      <Rise>
       <Reviews heading="Rated 4.9 in Kenilworth" />
+      </Rise>
 
+      <Rise>
       <section className="bg-cream">
         <div className="mx-auto max-w-[1180px] px-6 pb-[72px] lg:pb-[104px]">
           <Link href="/about" className="barber-card">
@@ -272,10 +295,11 @@ export function ClubHome() {
           </Link>
         </div>
       </section>
+      </Rise>
 
       <section className="border-t border-[#e05858]/30 bg-cream text-ink">
         <div className="mx-auto grid max-w-[1180px] gap-12 px-6 py-[72px] lg:grid-cols-2 lg:gap-16 lg:py-[104px]">
-          <div>
+          <Rise>
             <p className="kicker text-[11.5px] text-ink/70">
               Kenilworth
             </p>
@@ -293,8 +317,8 @@ export function ClubHome() {
             <div className="mt-10 max-w-sm">
               <NearbyAreas />
             </div>
-          </div>
-          <div className="flex flex-col">
+          </Rise>
+          <Rise className="flex flex-col">
             <p className="text-lg leading-8">
               {business.address.line1}
               <br />
@@ -320,10 +344,10 @@ export function ClubHome() {
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
-          </div>
+          </Rise>
         </div>
       </section>
 
-    </>
+    </div>
   );
 }
