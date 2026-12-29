@@ -67,7 +67,7 @@ export function HoursStatus() {
         sectionPadY,
       )}
     >
-      <div className="mx-auto grid max-w-7xl items-start gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-12">
+      <div className="mx-auto grid max-w-[1180px] items-start gap-10 px-6 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-5">
           <p className="kicker text-[11.5px] text-ink/70">Hours</p>
           <h2 className="display mt-4 text-ink">Open 7 days.</h2>

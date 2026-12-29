@@ -29,7 +29,7 @@ export function About({ pageStart = false }: { pageStart?: boolean }) {
         pageStart ? `${pageStartPad} ${sectionPadBottom}` : sectionPadY,
       )}
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
+      <div className="mx-auto grid max-w-[1180px] items-center gap-10 px-6 lg:grid-cols-2 lg:gap-16">
         <div className="order-1 lg:col-start-2">
           <p className="kicker text-[11.5px] text-ink/70">
             Since {business.established}

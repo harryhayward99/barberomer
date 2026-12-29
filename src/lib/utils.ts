@@ -6,7 +6,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 /** Shared vertical rhythm — keep start/end of every section identical. */
-export const pageStartPad = "pt-8 sm:pt-10 lg:pt-12";
+export const pageStartPad = "pt-10 sm:pt-12 lg:pt-14";
 export const sectionPadY = "py-[72px] lg:py-[104px]";
 export const sectionPadTop = "pt-[72px] lg:pt-[104px]";
 export const sectionPadBottom = "pb-[72px] lg:pb-[104px]";

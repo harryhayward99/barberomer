@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function BookingPolicyPage() {
   return (
-    <section className="mx-auto max-w-2xl px-6 py-[72px] text-ink sm:px-8 lg:py-[104px]">
+    <section className="mx-auto max-w-2xl px-6 pb-[72px] pt-10 text-ink sm:pt-12 lg:pb-[104px] lg:pt-14">
       <p className="kicker text-[11.5px] text-[#e05858]">Booking</p>
       <h1 className="display mt-4 text-ink">{bookingPolicy.heading}</h1>
       <p className="mt-6 text-[16px] leading-8 text-ink/75">{bookingPolicy.intro}</p>

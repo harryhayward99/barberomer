@@ -58,11 +58,11 @@ export function Reviews({
 
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {reviews.map((review) => (
-            <figure key={review.name} className="rounded-[16px] border border-ink/10 bg-surface p-6 sm:p-7">
+            <figure key={review.name} className="flex h-full flex-col rounded-[16px] border border-ink/10 bg-surface p-6 sm:p-7">
               <p className="tracking-[0.16em] text-[#e4c15a]" aria-label={`${review.stars} stars`}>
                 {"★".repeat(review.stars)}
               </p>
-              <blockquote className="mt-4 font-[family-name:var(--font-cormorant)] text-[22px] font-semibold leading-8 text-ink">
+              <blockquote className="mt-4 flex-1 font-[family-name:var(--font-cormorant)] text-[22px] font-semibold leading-8 text-ink">
                 “{review.text}”
               </blockquote>
               <figcaption className="kicker mt-6 text-[12px] text-ink/55">

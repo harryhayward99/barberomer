@@ -18,7 +18,7 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
 export default function GalleryPage() {
   return (
     <section className={`bg-cream text-ink ${pageStartPad} ${sectionPadBottom}`}>
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+      <div className="mx-auto max-w-[1180px] px-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}

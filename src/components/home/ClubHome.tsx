@@ -136,11 +136,6 @@ export function ClubHome() {
         <div className="absolute inset-[20px] flex flex-col justify-end pb-[calc(84px+env(safe-area-inset-bottom))] text-center sm:relative sm:inset-auto sm:mx-auto sm:h-full sm:max-w-7xl sm:justify-center sm:px-8 sm:pb-8 sm:pt-[calc(6.5rem+env(safe-area-inset-top))] sm:text-left">
           <Rise delay={940} duration={600}>
           <p className="hero-place whitespace-nowrap text-[11.5px] leading-none text-surface/75 sm:text-[13.5px]">
-            Barber Omer
-            <span
-              className="hero-sep mx-[0.45em] inline-block rounded-full bg-[#e05858]"
-              aria-hidden
-            />
             Warwickshire
             <span
               className="hero-sep mx-[0.45em] inline-block rounded-full bg-[#e05858]"
@@ -150,6 +145,9 @@ export function ClubHome() {
           </p>
           </Rise>
           <h1 className="mt-3 font-heading text-[40px] font-medium leading-[1.05] tracking-tight text-surface sm:mt-4 lg:text-[50px]">
+            <Rise as="span" delay={850} duration={600} className="block">
+              Barber Omer
+            </Rise>
             <Rise as="span" delay={760} duration={600} className="block">
               Turkish Barber
             </Rise>
@@ -306,7 +304,7 @@ export function ClubHome() {
             <h2 className="display mt-3 text-ink">
               Visit the shop
             </h2>
-            <ul className="mt-8 max-w-sm divide-y divide-ink/10">
+            <ul className="mt-8 divide-y divide-ink/10">
               {displayHours.map((row) => (
                 <li key={row.day} className="flex justify-between gap-6 py-2.5 text-sm">
                   <span>{row.day}</span>
@@ -314,7 +312,7 @@ export function ClubHome() {
                 </li>
               ))}
             </ul>
-            <div className="mt-10 max-w-sm">
+            <div className="mt-10 max-w-lg">
               <NearbyAreas />
             </div>
           </Rise>

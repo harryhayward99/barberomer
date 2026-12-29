@@ -249,7 +249,7 @@ export function Header() {
           "shrink-0",
           isHome
             ? "h-0"
-            : "h-[calc(4rem+env(safe-area-inset-top))] sm:h-[calc(4.75rem+env(safe-area-inset-top))]",
+            : "h-[calc(4.75rem+env(safe-area-inset-top))] sm:h-[calc(5.25rem+env(safe-area-inset-top))]",
         )}
         aria-hidden
       />

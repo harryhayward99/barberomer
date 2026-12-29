@@ -90,7 +90,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-GB" className={`${fraunces.variable} ${oswald.variable} ${cormorant.variable} ${poppins.variable}`}>
-      <body className="min-h-screen bg-cream pb-[calc(4rem+env(safe-area-inset-bottom))] text-ink antialiased sm:pb-0">
+      <body className="min-h-screen bg-cream pb-[calc(4rem+env(safe-area-inset-bottom))] text-ink antialiased sm:pb-24">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(salonJsonLd) }}

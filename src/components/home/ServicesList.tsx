@@ -75,7 +75,7 @@ export function ServicesList({
   const TitleTag = pageStart ? "h1" : "h2";
 
   return (
-    <section id="services" className="club-menu">
+    <section id="services" className={pageStart ? "club-menu club-menu-start" : "club-menu"}>
       <div className="wrap">
         <div className="menu-head">
           <span className="label">The menu</span>
